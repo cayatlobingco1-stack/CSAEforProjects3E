@@ -1,76 +1,194 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DMMMSU - Campus Notices</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Campus Notices</title>
+
     <link rel="stylesheet" href="week2.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-<div class="container">
+    
+<!-- HEADER -->
+<header class="site-header">
 
-    <!-- Header: Logo + DMMMSU -->
-    <header class="header">
-        <img src="OIP (1).jpg" alt="DMMMSU Logo" class="logo">
-        <div class="header-text">
-            <h1>DMMMSU</h1>
-            <p>Don Mariano Marcos Memorial State University • South La Union Campus</p>
+    <div class="header-inner">
+
+        <!-- LEFT SIDE: LOGO AND SCHOOL NAME -->
+        <div class="school-brand">
+
+            <img src="logo.jpg"
+                 alt="DMMMSU School Logo"
+                 class="school-logo">
+
+            <h1>Don Mariano Marcos Memorial State University</h1>
+
         </div>
-    </header>
 
-    <!-- Navigation: Home | About | Contact -->
-    <nav class="navbar">
-        <a href="#home" class="active">Home</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-    </nav>
+        <!-- CENTER: NAVIGATION -->
+        <nav aria-label="Main">
+            <ul>
+                <li><a href="#notices">Notices</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#deadlines">Deadlines</a></li>
+                <li><a href="#submit">Post a Notice</a></li>
+            </ul>
+        </nav>
 
-    <!-- Main 2-Column Layout -->
-    <main class="main-content">
+    </div>
 
-        <!-- Left: 3 Pictures -->
-        <section class="pictures-panel">
-            <h3>3 Pictures</h3>
-            <div class="three-pics">
-                <div class="pic-box">
-                    <img src="SlucMain.webp" alt="Campus Picture 1">
-                </div>
-                <div class="pic-box">
-                    <img src="Highschool.webp" alt="Campus Picture 2">
-                </div>
-                <div class="pic-box">
-                    <img src="comscie.jpg" alt="Campus Picture 3">
-                </div>
-            </div>
+</header>
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- NOTICES SECTION -->
+        <section id="notices">
+
+            <h2>Latest Notices</h2>
+
+            <article class="notice">
+                <h3>Library Hours Extended</h3>
+                <p>The library stays open until 9 PM during midterm week.</p>
+            </article>
+
+            <article class="notice">
+                <h3>Upcoming School Activities</h3>
+                <p>Students are encouraged to participate in campus activities.</p>
+            </article>
+
+            <article class="notice">
+                <h3>Enrollment Announcement</h3>
+                <p>Please check the enrollment schedule for important dates.</p>
+            </article>
+
         </section>
 
-        <!-- Right: Title, Message, Post Notice -->
-        <section class="form-panel">
-            <form>
-                <div class="form-group">
+        <!-- CAMPUS GALLERY -->
+        <section id="gallery">
+
+            <h2>Campus Gallery</h2>
+
+            <div class="gallery-container">
+
+                <img src="Highschool.webp"
+                     alt="DMMMSU high school campus"
+                     width="150"
+                     height="150">
+
+                <img src="SlucMain.webp"
+                     alt="Main entrance gate of DMMMSU SLUC"
+                     width="150"
+                     height="150">
+
+                <img src="comscie.jpg"
+                     alt="College of Computer Science building"
+                     width="150"
+                     height="150">
+
+            </div>
+
+        </section>
+
+        <!-- DEADLINES SECTION -->
+        <section id="deadlines">
+
+            <h2>Upcoming Deadlines</h2>
+
+            <table>
+
+                <caption>Deadlines this month</caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Activity</th>
+                        <th scope="col">Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Enrolment ends</td>
+                        <td>20 January</td>
+                    </tr>
+
+                    <tr>
+                        <td>Programming contest registration</td>
+                        <td>25 January</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- POST NOTICE SECTION -->
+        <section id="submit">
+
+            <h2>Post a Notice</h2>
+
+            <form action="#" method="post">
+
+                <p>
                     <label for="title">Title</label>
-                    <input type="text" id="title" name="title" placeholder="Enter notice title..." required>
-                </div>
+                    <input type="text"
+                           id="title"
+                           name="title"
+                           required
+                           maxlength="100">
+                </p>
 
-                <div class="form-group">
+                <p>
+                    <label for="category">Category</label>
+
+                    <select id="category" name="category">
+                        <option value="academic">Academic</option>
+                        <option value="event">Event</option>
+                        <option value="general">General</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="date">Date</label>
+
+                    <input type="date"
+                           id="date"
+                           name="date">
+                </p>
+
+                <p>
                     <label for="message">Message</label>
-                    <textarea id="message" name="message" rows="6" placeholder="Write your message..." required></textarea>
-                </div>
 
-                <button type="submit" class="post-btn">Post notice</button>
+                    <textarea id="message"
+                              name="message"
+                              rows="4"
+                              required></textarea>
+                </p>
+
+                <p>
+                    <label for="email">Your Email</label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           required>
+                </p>
+
+                <button type="submit">Post Notice</button>
+
             </form>
+
         </section>
 
     </main>
 
-    <!-- Footer: College of Computer Science -->
-    <footer class="footer">
-        <p>College of Computer Science</p>
+    <!-- FOOTER -->
+    <footer>
+        <p>College of Computer Science, DMMMSU-SLUC</p>
     </footer>
-
-</div>
 
 </body>
 </html>

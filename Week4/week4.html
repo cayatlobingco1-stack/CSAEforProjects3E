@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNP Campus Notices Board</title>
+    <link rel="stylesheet" href="week4.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <div class="brand">
+                <img src="unp-logo.png" alt="UNP Logo" class="logo">
+                <div class="header-text">
+                    <h1>UNP</h1>
+                    <p>University of Northern Philippines</p>
+                </div>
+            </div>
+
+            <nav class="navbar">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Notices</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="content-wrapper">
+        <main class="main-content">
+            <section class="notices">
+                <article class="notice">
+                    <h3>Enrollment Schedule</h3>
+                    <p>Enrollment for the next semester starts on December 16-17.</p>
+                </article>
+
+                <article class="notice">
+                    <h3>Scholarship Application</h3>
+                    <p>Submit all requirements before December 10.</p>
+                </article>
+
+                <article class="notice">
+                    <h3>Intramurals 2026</h3>
+                    <p>Opening ceremony will be held at the university gym.</p>
+                </article>
+
+                <article class="notice">
+                    <h3>Library Orientation</h3>
+                    <p>All freshmen are encouraged to attend.</p>
+                </article>
+
+                <article class="notice">
+                    <h3>Career Seminar</h3>
+                    <p>Industry professionals will share career opportunities.</p>
+                </article>
+
+                <article class="notice">
+                    <h3>Campus Clean-Up Drive</h3>
+                    <p>Join the environmental awareness campaign this Friday.</p>
+                </article>
+            </section>
+        </main>
+
+        <aside class="sidebar">
+            <h2>Post Notice</h2>
+            <form>
+                <label for="title">Title</label>
+                <input type="text" id="title" placeholder="Enter title">
+
+                <label for="message">Message</label>
+                <textarea id="message" rows="5" placeholder="Write your notice"></textarea>
+
+                <button type="submit">Post Notice</button>
+            </form>
+        </aside>
+    </div>
+
+    <footer class="footer">
+        <p>College of Information and Computing Sciences</p>
+    </footer>
+</body>
+</html>
