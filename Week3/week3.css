@@ -1,4 +1,3 @@
-
 /* =================================
    ROOT COLOR VARIABLES
 ================================= */
@@ -8,13 +7,15 @@
     --brand-light: #82966a;
 
     --yellow: #e9c75b;
+    --yellow-bright: #f6d565;
     --yellow-soft: #f9edc5;
 
     --surface: #ffffff;
     --page: #faf8ef;
+    --on-photo: #fdfbf2;
 
     --text: #293528;
-    --muted: #687565;
+    --muted: #556352;
     --border: #e5e5d5;
 
     --radius: 0.85rem;
@@ -52,8 +53,19 @@ body {
 
     margin: 0;
 
-    background-color: var(--page);
-    color: var(--text);
+    background:
+        linear-gradient(
+            rgba(15, 24, 14, 0.55),
+            rgba(15, 24, 14, 0.55)
+        ),
+        url("Name(1).jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: var(--on-photo);
 }
 
 
@@ -69,7 +81,7 @@ body {
 
     color: var(--surface);
 
-    padding: 1.5rem 1rem;
+    padding: 1rem 0.5rem;
 
     border-bottom: 5px solid var(--yellow);
 
@@ -77,25 +89,52 @@ body {
 }
 
 .header-inner {
-    max-width: 75rem;
-    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
+
+    margin: 0;
 
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
 
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
 
-    gap: 1.2rem;
+    gap: 1rem;
+}
+
+
+/* =================================
+   SCHOOL LOGO AND NAME
+================================= */
+.school-brand {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    gap: 0.7rem;
+
+    flex-shrink: 0;
+}
+
+.school-logo {
+    width: 55px;
+    height: 55px;
+
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
 .site-header h1 {
     margin: 0;
 
-    font-size: 1.6rem;
-    line-height: 1.3;
+    font-size: 1.25rem;
+    line-height: 1.2;
 
     color: var(--yellow);
+
+    white-space: nowrap;
+    max-width: none;
 }
 
 
@@ -111,7 +150,10 @@ nav ul {
     display: flex;
     flex-wrap: wrap;
 
-    gap: 0.6rem;
+    justify-content: flex-end;
+    align-items: center;
+
+    gap: 0.4rem;
 }
 
 nav a {
@@ -122,7 +164,7 @@ nav a {
 
     font-weight: 600;
 
-    padding: 0.5rem 0.9rem;
+    padding: 0.5rem 0.8rem;
 
     border-radius: 2rem;
 
@@ -158,14 +200,17 @@ section {
 }
 
 h2 {
+    display: inline-block;
     margin: 0 0 1.2rem;
 
     font-size: 1.5rem;
-    color: var(--brand-dark);
+    color: var(--on-photo);
+    background-color: rgba(25, 38, 22, 0.78);
 
-    padding-left: 0.8rem;
-
+    padding: 0.35rem 0.9rem;
+    border-radius: 0.5rem;
     border-left: 5px solid var(--yellow);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 
 
@@ -181,6 +226,7 @@ h2 {
 
 #notices h2 {
     grid-column: 1 / -1;
+    justify-self: start;
     margin-bottom: 0;
 }
 
@@ -264,6 +310,7 @@ table {
     width: 100%;
 
     background-color: var(--surface);
+    color: var(--text);
 
     border-radius: var(--radius);
     overflow: hidden;
@@ -276,7 +323,8 @@ caption {
     text-align: left;
 
     font-size: 0.9rem;
-    color: var(--muted);
+    color: var(--on-photo);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
 
     margin-bottom: 0.7rem;
 }
@@ -312,6 +360,7 @@ tbody tr:hover {
 ================================= */
 form {
     background-color: var(--surface);
+    color: var(--text);
 
     padding: 1.5rem;
 
@@ -358,7 +407,9 @@ textarea {
 }
 
 
-/* FORM FOCUS */
+/* =================================
+   FORM FOCUS
+================================= */
 input:focus,
 select:focus,
 textarea:focus {
@@ -432,14 +483,13 @@ footer p {
 ================================= */
 @media (min-width: 40rem) {
 
-    .header-inner {
-        flex-direction: row;
-        align-items: center;
+    .school-logo {
+        width: 60px;
+        height: 60px;
     }
 
     .site-header h1 {
-        font-size: 1.7rem;
-        max-width: 28rem;
+        font-size: 1.35rem;
     }
 
     #notices {
@@ -478,4 +528,56 @@ footer p {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
+}
+
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+@media (max-width: 39.99rem) {
+
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .school-brand {
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .school-logo {
+        width: 50px;
+        height: 50px;
+    }
+
+    .site-header h1 {
+        font-size: 1.05rem;
+        max-width: 18rem;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav ul {
+        justify-content: flex-start;
+    }
+
+    main {
+        margin: 1.5rem auto;
+    }
+
+    table {
+        font-size: 0.85rem;
+    }
+
+    th,
+    td {
+        padding: 0.6rem;
+    }
+
+    body {
+        background-attachment: scroll;
+    }
 }

@@ -1,84 +1,327 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UNP Campus Notices Board</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Santol Vocational High School - Liguay Annex</title>
+
     <link rel="stylesheet" href="week4.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
-    <header class="header">
+
+<body id="home">
+
+    <!-- CIRCULAR SPLASH LOADING SCREEN -->
+    <div id="splashScreen" class="splash-screen" aria-hidden="true">
+        <div class="splash-content">
+            <img src="svhs-la-logo.png"
+                 alt="SVHS-LA Logo"
+                 class="splash-logo">
+            <div class="circular-loader"></div>
+            <p class="splash-text">Loading SVHS-LA Bulletin...</p>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="site-header">
+
         <div class="header-inner">
-            <div class="brand">
-                <img src="unp-logo.png" alt="UNP Logo" class="logo">
-                <div class="header-text">
-                    <h1>UNP</h1>
-                    <p>University of Northern Philippines</p>
+
+            <!-- SCHOOL LOGO AND NAME -->
+            <div class="school-brand">
+
+                <img src="svhs-la-logo.png"
+                     alt="Santol Vocational High School Logo"
+                     class="school-logo">
+
+                <h1>Santol Vocational High School - Liguay Annex</h1>
+               
+
+            </div>
+
+            <!-- RIGHT SIDE: NAVIGATION + AUTH BUTTONS -->
+            <div class="header-right">
+                <nav aria-label="Main">
+                    <ul>
+                        <li><a href="#notices">Notices</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#deadlines">Deadlines</a></li>
+                        <li><a href="#submit">Post a Notice</a></li>
+                    </ul>
+                </nav>
+
+                <div class="auth-actions">
+                    <button type="button"
+                            class="btn-auth btn-login"
+                            onclick="openModal('loginModal')">Log In</button>
+                    <button type="button"
+                            class="btn-auth btn-register"
+                            onclick="openModal('registerModal')">Register</button>
                 </div>
             </div>
 
-            <nav class="navbar">
-                <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">Notices</a></li>
-                    <li><a href="#">Contact</a></li>
-                </ul>
-            </nav>
         </div>
+
     </header>
 
-    <div class="content-wrapper">
-        <main class="main-content">
-            <section class="notices">
-                <article class="notice">
-                    <h3>Enrollment Schedule</h3>
-                    <p>Enrollment for the next semester starts on December 16-17.</p>
-                </article>
 
-                <article class="notice">
-                    <h3>Scholarship Application</h3>
-                    <p>Submit all requirements before December 10.</p>
-                </article>
+    <!-- MAIN CONTENT -->
+    <main>
 
-                <article class="notice">
-                    <h3>Intramurals 2026</h3>
-                    <p>Opening ceremony will be held at the university gym.</p>
-                </article>
+        <!-- WELCOME BANNER SA WEBPAGE -->
+        <section id="welcomeSection" class="welcome-banner" aria-labelledby="welcomeHeading">
+            <div class="welcome-inner">
+                <p class="welcome-tag">Campus Bulletin Board</p>
+                <h2 id="welcomeHeading" class="welcome-title">
+                    Welcome to Santol Vocational High School - Liguay Annex
+                </h2>
+                <p class="welcome-desc">
+                    Stay updated with the latest campus notices, activities, and upcoming deadlines.
+                </p>
+            </div>
+        </section>
 
-                <article class="notice">
-                    <h3>Library Orientation</h3>
-                    <p>All freshmen are encouraged to attend.</p>
-                </article>
 
-                <article class="notice">
-                    <h3>Career Seminar</h3>
-                    <p>Industry professionals will share career opportunities.</p>
-                </article>
+        <!-- NOTICES SECTION -->
+        <section id="notices">
 
-                <article class="notice">
-                    <h3>Campus Clean-Up Drive</h3>
-                    <p>Join the environmental awareness campaign this Friday.</p>
-                </article>
-            </section>
-        </main>
+            <h2>Latest Notices</h2>
 
-        <aside class="sidebar">
-            <h2>Post Notice</h2>
-            <form>
-                <label for="title">Title</label>
-                <input type="text" id="title" placeholder="Enter title">
+           <article class="notice">
+                <h3>Umali kayo, Manbasa tako!</h3>
+                <p>
+                    SVHS-LA, headed by School Principal I Ma'am Gina M. Perez,
+                    is in full support of the Santol District Reading Initiative
+                    to hone the literacy skills of every learner
+                </p>
+            </article>
 
-                <label for="message">Message</label>
-                <textarea id="message" rows="5" placeholder="Write your notice"></textarea>
+            <article class="notice">
+                <h3>District Reading Assessment</h3>
+                <p>
+                    School heads across the elementary and secondary departments,
+                    led by Public Schools District Supervisor Dr. Aidena L. Nuesca,
+                    personally shared their time to conduct the reading assessment
+                    for our learners.
+                </p>
+            </article>
+
+            <article class="notice">
+                <h3>LUSDO ICT Section Technical Visit</h3>
+                <p>
+                    SVHS-LA, led by Ma'am Gina Perez, welcomed the LUSDO ICT
+                    Section headed by Sir Michael Morales on November 24, 2026
+                    for technical assistance and validation of TALA enrollment,
+                    distributed LAPEL, and biometrics.
+                </p>
+            </article>
+
+        </section>
+
+
+        <!-- CAMPUS GALLERY -->
+        <section id="gallery">
+
+            <h2>Campus Gallery</h2>
+
+            <div class="gallery-container">
+
+                <img src="coveredCourt.jpg"
+                     alt="Santol Vocational High School campus">
+
+                <img src="room.jpg"
+                     alt="School entrance">
+
+                <img src="svhs.jpg"
+                     alt="School building">
+
+            </div>
+
+        </section>
+
+
+        <!-- DEADLINES SECTION -->
+        <section id="deadlines">
+
+            <h2>Upcoming Deadlines</h2>
+
+            <table>
+
+                <caption>Deadlines this month</caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Activity</th>
+                        <th scope="col">Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Enrollment ends</td>
+                        <td>20 January</td>
+                    </tr>
+
+                    <tr>
+                        <td>Programming contest registration</td>
+                        <td>25 January</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- POST NOTICE SECTION -->
+        <section id="submit">
+
+            <h2>Post a Notice</h2>
+
+            <form id="noticeForm" action="#" method="post">
+
+                <p>
+                    <label for="noticeTitle">Title</label>
+
+                    <input type="text"
+                           id="noticeTitle"
+                           name="title"
+                           required
+                           maxlength="100">
+                </p>
+
+                <p>
+                    <label for="noticeCategory">Category</label>
+
+                    <select id="noticeCategory" name="category">
+
+                        <option value="academic">Academic</option>
+                        <option value="event">Event</option>
+                        <option value="general">General</option>
+
+                    </select>
+                </p>
+
+                <p>
+                    <label for="noticeDate">Date</label>
+
+                    <input type="date"
+                           id="noticeDate"
+                           name="date">
+                </p>
+
+                <p>
+                    <label for="noticeDescription">Message</label>
+
+                    <textarea id="noticeDescription"
+                              name="message"
+                              rows="4"
+                              required></textarea>
+                </p>
+
+                <p>
+                    <label for="noticeEmail">Your Email</label>
+
+                    <input type="email"
+                           id="noticeEmail"
+                           name="email"
+                           required>
+                </p>
 
                 <button type="submit">Post Notice</button>
+
             </form>
-        </aside>
+
+        </section>
+
+    </main>
+
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 id="loginTitle" class="modal-title">Log In</h2>
+                <button type="button"
+                        class="btn-back-home"
+                        onclick="backToHome('loginModal')">Back to Home</button>
+            </div>
+
+            <form id="loginForm" class="modal-form">
+                <p>
+                    <label for="loginUsername">Username or Email</label>
+                    <input type="text" id="loginUsername" name="username" required>
+                </p>
+
+                <p>
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </p>
+
+                <div class="modal-actions">
+                    <button type="submit">Log In</button>
+                    <button type="button"
+                            class="btn-secondary"
+                            onclick="switchModal('loginModal', 'registerModal')">Need an account? Register</button>
+                </div>
+            </form>
+        </div>
     </div>
 
-    <footer class="footer">
-        <p>College of Information and Computing Sciences</p>
+
+    <!-- REGISTER MODAL -->
+    <div id="registerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 id="registerTitle" class="modal-title">Register</h2>
+                <button type="button"
+                        class="btn-back-home"
+                        onclick="backToHome('registerModal')">Back to Home</button>
+            </div>
+
+            <form id="registerForm" class="modal-form">
+                <p>
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" name="fullname" required>
+                </p>
+
+                <p>
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" name="email" required>
+                </p>
+
+                <p>
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" name="password" required>
+                </p>
+
+                <p>
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </p>
+
+                <div class="modal-actions">
+                    <button type="submit">Create Account</button>
+                    <button type="button"
+                            class="btn-secondary"
+                            onclick="switchModal('registerModal', 'loginModal')">Already registered? Log In</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>Santol Vocational High School - Liguay Annex</p>
+
     </footer>
+
+    <script src="script.js"></script>
 </body>
+
 </html>

@@ -1,88 +1,143 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const noticeForm = document.querySelector(".sidebar form");
-    const titleInput = document.getElementById("title");
-    const messageInput = document.getElementById("message");
-    const noticesContainer = document.querySelector(".notices");
-    const mainContent = document.querySelector(".main-content");
+window.addEventListener("load", function () {
+    const splashScreen = document.getElementById("splashScreen");
+    const welcomeInner = document.querySelector(".welcome-inner");
 
-    // 1. Dynamically inject a Search Bar above the notices grid
-    const searchInput = document.createElement("input");
-    searchInput.type = "text";
-    searchInput.placeholder = "Search campus notices...";
-    searchInput.style.cssText = `
-        width: 100%;
-        padding: 10px 14px;
-        margin-bottom: 16px;
-        border: 1px solid #cbd5e1;
-        border-radius: 8px;
-        font-size: 14px;
-    `;
-    mainContent.insertBefore(searchInput, noticesContainer);
+    function revealWelcome() {
+        if (welcomeInner) {
+            welcomeInner.classList.add("show");
+        }
+    }
 
-    // Helper: Add a delete button to a notice card
-    const attachDeleteButton = (article) => {
-        article.style.position = "relative";
-        const deleteBtn = document.createElement("button");
-        deleteBtn.textContent = "×";
-        deleteBtn.title = "Remove notice";
-        deleteBtn.style.cssText = `
-            position: absolute;
-            top: 10px;
-            right: 12px;
-            background: none;
-            border: none;
-            font-size: 18px;
-            color: #999;
-            cursor: pointer;
-        `;
-        
-        deleteBtn.addEventListener("click", () => article.remove());
-        article.appendChild(deleteBtn);
-    };
+    if (splashScreen) {
+        setTimeout(function () {
+            splashScreen.classList.add("hide");
+            revealWelcome();
+        }, 1800);
+    } else {
+        revealWelcome();
+    }
+});
 
-    // Attach delete buttons to existing HTML notices
-    document.querySelectorAll(".notice").forEach(attachDeleteButton);
+function openModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        modal.style.display = "flex";
+    }
+}
 
-    // 2. Handle Form Submission (DOM 'submit' event)
-    noticeForm.addEventListener("submit", (event) => {
-        event.preventDefault(); // Prevent page reload
+function closeModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        modal.style.display = "none";
+    }
+}
 
-        const title = titleInput.value.trim();
-        const message = messageInput.value.trim();
+function switchModal(currentModal, nextModal) {
+    closeModal(currentModal);
+    openModal(nextModal);
+}
 
-        if (!title || !message) {
-            alert("Please enter both a title and a message.");
+function backToHome(modalId) {
+    closeModal(modalId);
+
+    window.location.hash = "home";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+window.addEventListener("click", function (event) {
+    const loginModal = document.getElementById("loginModal");
+    const registerModal = document.getElementById("registerModal");
+
+    if (event.target === loginModal) {
+        closeModal("loginModal");
+    }
+
+    if (event.target === registerModal) {
+        closeModal("registerModal");
+    }
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        closeModal("loginModal");
+        closeModal("registerModal");
+    }
+});
+
+const loginForm = document.getElementById("loginForm");
+if (loginForm) {
+    loginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const username = document.getElementById("loginUsername").value.trim();
+
+        alert("Welcome, " + username + "! Login is currently a demo.");
+
+        this.reset();
+        closeModal("loginModal");
+    });
+}
+
+const registerForm = document.getElementById("registerForm");
+if (registerForm) {
+    registerForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const password = document.getElementById("registerPassword").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+
+        if (password !== confirmPassword) {
+            alert("Passwords do not match. Please try again.");
             return;
         }
 
-        // Create new <article class="notice"> element
-        const newNotice = document.createElement("article");
-        newNotice.classList.add("notice");
+        alert("Registration successful! This is currently a demo.");
+
+        this.reset();
+        closeModal("registerModal");
+    });
+}
+
+const noticeForm = document.getElementById("noticeForm");
+const noticesSection = document.getElementById("notices");
+
+if (noticeForm && noticesSection) {
+    noticeForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const title = document.getElementById("noticeTitle").value.trim();
+        const category = document.getElementById("noticeCategory").value;
+        const description = document.getElementById("noticeDescription").value.trim();
+
+        if (!title || !description) return;
+
+        const article = document.createElement("article");
+        article.className = "notice";
 
         const heading = document.createElement("h3");
         heading.textContent = title;
 
-        const body = document.createElement("p");
-        body.textContent = message;
+        const para = document.createElement("p");
+        para.textContent = description;
 
-        newNotice.append(heading, body);
-        attachDeleteButton(newNotice);
+        const badge = document.createElement("span");
+        badge.className = "notice-badge";
+        badge.textContent = category;
 
-        // Add the new notice to the top of the board
-        noticesContainer.prepend(newNotice);
+        article.append(heading, para, badge);
+        noticesSection.append(article);
 
-        // Reset the form inputs
-        noticeForm.reset();
+        alert(
+            "Notice Submitted!\n\n" +
+            "Title: " + title + "\n" +
+            "Category: " + category + "\n" +
+            "Description: " + description
+        );
+
+        this.reset();
     });
-
-    // 3. Live Search Filter (DOM 'input' event)
-    searchInput.addEventListener("input", (event) => {
-        const query = event.target.value.toLowerCase();
-        const allNotices = document.querySelectorAll(".notice");
-
-        allNotices.forEach((notice) => {
-            const text = notice.textContent.toLowerCase();
-            notice.style.display = text.includes(query) ? "block" : "none";
-        });
-    });
-});
+}
