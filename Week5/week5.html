@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenwood Secondary School</title>
+  <link rel="stylesheet" href="week5.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="logo">Greenwood <span>High</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      <nav id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#programs">Academics</a>
+        <a href="#notices">Notices</a>
+        <a href="#admissions">Admissions</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <h1>Shaping Tomorrow’s Leaders Today</h1>
+      <p>Empowering Grades 7–12 students through academic excellence, practical innovation, and community leadership.</p>
+      <div class="hero-buttons">
+        <a href="#admissions" class="btn primary">Apply Now</a>
+        <a href="#programs" class="btn secondary">Explore Programs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Academic Programs -->
+  <section id="programs" class="section">
+    <div class="container">
+      <h2 class="section-title">Academic Tracks & Programs</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Junior High School (Grades 7–10)</h3>
+          <p>Core curriculum emphasizing mathematics, natural sciences, literature, digital literacy, and civic studies.</p>
+        </article>
+        <article class="card">
+          <h3>STEM & Computing Track</h3>
+          <p>Advanced coursework in calculus, physics, programming fundamentals, robotics, and engineering design.</p>
+        </article>
+        <article class="card">
+          <h3>Humanities & Social Sciences</h3>
+          <p>Focused preparation in communication, public policy, economics, history, and creative arts.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Campus Notices Board -->
+  <section id="notices" class="section bg-light">
+    <div class="container">
+      <h2 class="section-title">Campus Notices & Events</h2>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="academic">Academic</button>
+        <button class="filter-btn" data-category="event">Events</button>
+        <button class="filter-btn" data-category="sports">Sports</button>
+      </div>
+      <div class="notice-list" id="noticeList"></div>
+    </div>
+  </section>
+
+  <!-- Admissions Inquiry Form -->
+  <section id="admissions" class="section">
+    <div class="container form-wrapper">
+      <h2 class="section-title">Admissions Inquiry</h2>
+      <p class="section-subtitle">Interested in enrolling? Send an inquiry to our registrar's office.</p>
+      <form id="admissionForm" novalidate>
+        <div class="form-group">
+          <label for="studentName">Student Full Name</label>
+          <input type="text" id="studentName" placeholder="e.g., Maria Santos" required />
+        </div>
+        <div class="form-group">
+          <label for="gradeLevel">Incoming Grade Level</label>
+          <select id="gradeLevel" required>
+            <option value="">-- Select Grade --</option>
+            <option value="Grade 7">Grade 7</option>
+            <option value="Grade 8">Grade 8</option>
+            <option value="Grade 9">Grade 9</option>
+            <option value="Grade 10">Grade 10</option>
+            <option value="Grade 11">Grade 11 (Senior High)</option>
+            <option value="Grade 12">Grade 12 (Senior High)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="email">Parent / Guardian Email</label>
+          <input type="email" id="email" placeholder="parent@example.com" required />
+        </div>
+        <button type="submit" class="btn primary full-width">Submit Inquiry</button>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Greenwood Secondary School. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

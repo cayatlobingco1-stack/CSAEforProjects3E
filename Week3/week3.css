@@ -1,31 +1,26 @@
-/* =================================
-   ROOT COLOR VARIABLES
-================================= */
 :root {
-    --brand: #526b45;
-    --brand-dark: #354b30;
-    --brand-light: #82966a;
+    --brand: #3e6b38;
+    --brand-dark: #234420;
+    --brand-mid: #5a8a4e;
+    --brand-light: #88ae74;
 
-    --yellow: #e9c75b;
-    --yellow-bright: #f6d565;
-    --yellow-soft: #f9edc5;
+    --yellow: #eab938;
+    --yellow-bright: #ffd966;
+    --yellow-soft: #fcf1cf;
 
     --surface: #ffffff;
-    --page: #faf8ef;
-    --on-photo: #fdfbf2;
+    --page-green: #eef4e6;
+    --page-cream: #fcf6df;
 
-    --text: #293528;
-    --muted: #556352;
-    --border: #e5e5d5;
+    --text: #223020;
+    --muted: #4f5f4c;
+    --border: #dfe4d2;
 
     --radius: 0.85rem;
 
     --font-sans: 'Segoe UI', Arial, sans-serif;
-
-    --space-sm: 0.5rem;
-    --space-md: 1rem;
-    --space-lg: 1.5rem;
-    --space-xl: 2rem;
+    --font-script: 'Great Vibes', cursive;
+    --font-serif: 'Cinzel', Georgia, serif;
 }
 
 
@@ -40,7 +35,7 @@
 
 
 /* =================================
-   GENERAL SETTINGS
+   BASE MOBILE SETTINGS (320px+)
 ================================= */
 html {
     scroll-behavior: smooth;
@@ -50,57 +45,48 @@ body {
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.6;
-
     margin: 0;
+    overflow-x: clip;
 
-    background:
-        linear-gradient(
-            rgba(15, 24, 14, 0.55),
-            rgba(15, 24, 14, 0.55)
-        ),
-        url("Name(1).jpg");
+    background: linear-gradient(
+        160deg,
+        var(--page-green) 0%,
+        #f6f7e8 45%,
+        var(--page-cream) 100%
+    );
 
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-
-    color: var(--on-photo);
+    color: var(--text);
 }
 
 
 /* =================================
-   HEADER
+   HEADER (Flexbox)
 ================================= */
 .site-header {
     background: linear-gradient(
-        135deg,
+        90deg,
         var(--brand-dark),
         var(--brand)
     );
 
     color: var(--surface);
-
-    padding: 1rem 0.5rem;
-
-    border-bottom: 5px solid var(--yellow);
-
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    padding: 0.75rem 0.9rem;
+    border-bottom: 4px solid var(--yellow);
+    box-shadow: 0 4px 12px rgba(35, 68, 32, 0.18);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .header-inner {
     width: 100%;
-    max-width: 100%;
-
-    margin: 0;
+    max-width: 82rem;
+    margin: 0 auto;
 
     display: flex;
-    flex-direction: row;
-
-    justify-content: space-between;
-    align-items: center;
-
-    gap: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
 }
 
 
@@ -111,194 +97,291 @@ body {
     display: flex;
     flex-direction: row;
     align-items: center;
-
-    gap: 0.7rem;
-
-    flex-shrink: 0;
+    gap: 0.6rem;
+    min-width: 0;
 }
 
 .school-logo {
-    width: 55px;
-    height: 55px;
-
+    width: 44px;
+    height: 44px;
     object-fit: contain;
     flex-shrink: 0;
+    background: var(--surface);
+    border-radius: 50%;
+    padding: 2px;
+    border: 2px solid var(--yellow);
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.republic-text {
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    color: var(--yellow-soft);
+    font-weight: 600;
 }
 
 .site-header h1 {
     margin: 0;
-
-    font-size: 1.25rem;
+    font-size: clamp(0.85rem, 3.5vw, 1.2rem);
     line-height: 1.2;
-
-    color: var(--yellow);
-
-    white-space: nowrap;
-    max-width: none;
+    color: var(--surface);
+    font-family: var(--font-serif);
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 
 /* =================================
-   NAVIGATION
+   NAVIGATION (Clean Links Without Box)
 ================================= */
+nav {
+    width: 100%;
+}
+
 nav ul {
     list-style: none;
-
     margin: 0;
     padding: 0;
 
     display: flex;
     flex-wrap: wrap;
-
-    justify-content: flex-end;
+    justify-content: flex-start;
     align-items: center;
-
-    gap: 0.4rem;
+    gap: 0.85rem;
 }
 
 nav a {
     display: inline-block;
-
     color: var(--surface);
     text-decoration: none;
-
+    font-size: 0.88rem;
     font-weight: 600;
-
-    padding: 0.5rem 0.8rem;
-
-    border-radius: 2rem;
-
-    transition: 0.3s ease;
+    padding: 0.2rem 0;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.25s ease, border-color 0.25s ease;
 }
 
 nav a:hover,
 nav a:focus-visible {
-    background-color: var(--yellow);
-    color: var(--brand-dark);
-
-    text-decoration: none;
+    background: transparent;
+    color: var(--yellow-bright);
+    border-bottom-color: var(--yellow-bright);
+    outline: none;
 }
 
 
 /* =================================
-   MAIN CONTENT
+   HERO / WELCOME BANNER
+================================= */
+.hero-banner {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 2.2rem 1rem 2.6rem;
+
+    background: radial-gradient(
+        circle at center,
+        #75a864 0%,
+        #487840 55%,
+        #2b5126 100%
+    );
+    border-bottom: 6px solid var(--yellow);
+    box-shadow: 0 8px 22px rgba(35, 68, 32, 0.16);
+}
+
+.hero-wave {
+    position: absolute;
+    top: -30px;
+    width: 150px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--yellow-bright), var(--yellow));
+    border-bottom: 10px solid #2b7a3d;
+    border-radius: 50%;
+    opacity: 0.92;
+    pointer-events: none;
+}
+
+.wave-left {
+    left: -40px;
+    transform: rotate(-14deg);
+}
+
+.wave-right {
+    right: -40px;
+    transform: rotate(14deg);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 68rem;
+    margin: 0 auto;
+}
+
+.hero-logo {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+    background-color: var(--surface);
+    border-radius: 50%;
+    padding: 4px;
+    border: 4px solid var(--yellow-bright);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    margin-bottom: 0.25rem;
+}
+
+.hero-welcome {
+    font-family: var(--font-script);
+    font-size: clamp(2.6rem, 8vw, 5.2rem);
+    line-height: 1.05;
+    margin: 0.1rem 0 0.2rem;
+    color: var(--surface);
+    -webkit-text-stroke: 1.2px var(--yellow);
+    text-shadow:
+        0 0 12px rgba(255, 217, 102, 0.95),
+        0 4px 10px rgba(20, 42, 18, 0.55);
+}
+
+.hero-school-name {
+    display: block;
+    margin: 0.2rem 0 0.5rem;
+
+    font-family: var(--font-serif);
+    font-size: clamp(1.1rem, 4vw, 2.55rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    color: var(--surface);
+    overflow-wrap: anywhere;
+    text-shadow:
+        0 2px 0 var(--brand-dark),
+        0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.hero-school-name span {
+    display: block;
+    font-size: clamp(0.95rem, 3.2vw, 1.85rem);
+    color: var(--yellow-bright);
+    margin-top: 0.15rem;
+}
+
+.hero-tagline {
+    font-family: var(--font-script);
+    font-size: clamp(1.45rem, 5vw, 2.5rem);
+    margin: 0.35rem 0 0;
+    color: var(--yellow-soft);
+    text-shadow: 0 2px 8px rgba(15, 34, 14, 0.65);
+}
+
+
+/* =================================
+   MAIN CONTENT (Grid)
 ================================= */
 main {
-    width: min(100% - 2rem, 75rem);
-
-    margin: 2.5rem auto;
+    width: min(100% - 1.5rem, 75rem);
+    margin: 1.75rem auto;
 
     display: grid;
-    grid-template-columns: 1fr;
-
-    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
 }
 
 section {
     min-width: 0;
-    margin-bottom: var(--space-md);
 }
 
-h2 {
-    display: inline-block;
-    margin: 0 0 1.2rem;
+main h2 {
+    display: block;
+    margin: 0 0 0.9rem;
 
-    font-size: 1.5rem;
-    color: var(--on-photo);
-    background-color: rgba(25, 38, 22, 0.78);
-
-    padding: 0.35rem 0.9rem;
-    border-radius: 0.5rem;
-    border-left: 5px solid var(--yellow);
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--brand-dark);
 }
 
 
 /* =================================
-   NOTICES
+   NOTICES (Grid)
 ================================= */
 #notices {
     display: grid;
-    grid-template-columns: 1fr;
-
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
 }
 
 #notices h2 {
     grid-column: 1 / -1;
     justify-self: start;
-    margin-bottom: 0;
+    margin-bottom: 0.2rem;
 }
 
 .notice {
     background-color: var(--surface);
-
     border: 1px solid var(--border);
-    border-left: 5px solid var(--brand-light);
-
+    border-top: 4px solid var(--yellow);
+    border-left: 5px solid var(--brand);
     border-radius: var(--radius);
 
-    padding: 1.3rem;
-
+    padding: 1.2rem;
     margin: 0;
 
-    box-shadow: 0 3px 12px rgba(53, 75, 48, 0.06);
-
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
+    box-shadow: 0 4px 14px rgba(35, 68, 32, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .notice:hover {
-    transform: translateY(-5px);
-
-    box-shadow: 0 8px 18px rgba(53, 75, 48, 0.12);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(35, 68, 32, 0.14);
 }
 
 .notice h3 {
-    margin: 0 0 0.6rem;
-
-    font-size: 1.1rem;
-    color: var(--brand);
+    margin: 0 0 0.55rem;
+    font-size: 1.05rem;
+    color: var(--brand-dark);
 }
 
 .notice p {
     margin: 0;
     color: var(--muted);
+    overflow-wrap: anywhere;
 }
 
 
 /* =================================
-   CAMPUS GALLERY
+   CAMPUS GALLERY (Grid)
 ================================= */
 .gallery-container {
     display: grid;
-    grid-template-columns: 1fr;
-
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
 }
 
 .gallery-container img {
     display: block;
-
     width: 100%;
-    height: 230px;
+    height: 220px;
 
     aspect-ratio: 1 / 1;
     object-fit: cover;
 
-    border: 3px solid var(--surface);
+    border: 4px solid var(--surface);
+    outline: 2px solid var(--yellow);
     border-radius: var(--radius);
 
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
-
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
+    box-shadow: 0 4px 14px rgba(35, 68, 32, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .gallery-container img:hover {
-    transform: scale(1.03);
-
-    box-shadow: 0 8px 18px rgba(53, 75, 48, 0.18);
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(35, 68, 32, 0.2);
 }
 
 
@@ -314,8 +397,8 @@ table {
 
     border-radius: var(--radius);
     overflow: hidden;
-
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 14px rgba(35, 68, 32, 0.08);
+    font-size: 0.88rem;
 }
 
 caption {
@@ -323,18 +406,15 @@ caption {
     text-align: left;
 
     font-size: 0.9rem;
-    color: var(--on-photo);
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
-
-    margin-bottom: 0.7rem;
+    font-weight: 600;
+    color: var(--brand-dark);
+    margin-bottom: 0.65rem;
 }
 
 th,
 td {
     border: 1px solid var(--border);
-
-    padding: 0.9rem;
-
+    padding: 0.7rem;
     text-align: left;
     overflow-wrap: anywhere;
 }
@@ -342,12 +422,11 @@ td {
 th {
     background-color: var(--brand);
     color: var(--surface);
-
     font-weight: 600;
 }
 
 tbody tr:nth-child(even) {
-    background-color: #f8f6e9;
+    background-color: #f6f9ef;
 }
 
 tbody tr:hover {
@@ -358,27 +437,44 @@ tbody tr:hover {
 /* =================================
    POST NOTICE FORM
 ================================= */
+#submit {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
 form {
+    width: 100%;
+    max-width: 24.5rem;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
     background-color: var(--surface);
     color: var(--text);
 
-    padding: 1.5rem;
-
+    padding: 1.1rem 1.2rem;
     border: 1px solid var(--border);
+    border-top: 4px solid var(--brand);
     border-radius: var(--radius);
-
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 15px rgba(35, 68, 32, 0.08);
 }
 
 form p {
-    margin: 0 0 1.2rem;
+    margin: 0 0 0.55rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.6rem;
 }
 
 label {
     display: block;
-
-    margin-bottom: 0.4rem;
-
+    margin-bottom: 0.2rem;
+    font-size: 0.84rem;
     font-weight: 600;
     color: var(--brand-dark);
 }
@@ -387,37 +483,31 @@ input,
 select,
 textarea {
     width: 100%;
+    min-width: 0;
+    padding: 0.45rem 0.6rem;
 
-    padding: 0.75rem 0.9rem;
-
-    background-color: #fffef9;
+    background-color: #fcfdf7;
     color: var(--text);
 
     border: 1px solid var(--border);
-    border-radius: 0.5rem;
+    border-radius: 0.45rem;
+    font-family: inherit;
+    font-size: 0.88rem;
 
-    font: inherit;
-
-    transition: border 0.2s ease,
-                box-shadow 0.2s ease;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
 }
 
 textarea {
-    resize: vertical;
+    resize: none;
+    min-height: 3.2rem;
 }
 
-
-/* =================================
-   FORM FOCUS
-================================= */
 input:focus,
 select:focus,
 textarea:focus {
     outline: none;
-
-    border-color: var(--brand-light);
-
-    box-shadow: 0 0 0 3px rgba(130, 150, 106, 0.2);
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px rgba(62, 107, 56, 0.18);
 }
 
 
@@ -425,30 +515,27 @@ textarea:focus {
    BUTTON
 ================================= */
 button {
+    width: 100%;
+    margin-top: 0.25rem;
     background-color: var(--brand);
     color: var(--surface);
 
     border: none;
-    border-radius: 0.5rem;
+    border-radius: 0.45rem;
+    padding: 0.55rem 1.2rem;
 
-    padding: 0.8rem 1.5rem;
-
-    font: inherit;
+    font-family: inherit;
+    font-size: 0.9rem;
     font-weight: 600;
-
     cursor: pointer;
-
     transition: 0.3s ease;
 }
 
 button:hover {
     background-color: var(--brand-dark);
-
-    color: var(--yellow);
-
+    color: var(--yellow-bright);
     transform: translateY(-2px);
-
-    box-shadow: 0 4px 10px rgba(53, 75, 48, 0.2);
+    box-shadow: 0 4px 10px rgba(35, 68, 32, 0.22);
 }
 
 button:focus-visible {
@@ -462,14 +549,11 @@ button:focus-visible {
 ================================= */
 footer {
     text-align: center;
-
     background-color: var(--brand-dark);
     color: var(--surface);
 
-    padding: 1.8rem 1rem;
-
+    padding: 1.6rem 1rem;
     border-top: 5px solid var(--yellow);
-
     font-size: 0.9rem;
 }
 
@@ -479,35 +563,92 @@ footer p {
 
 
 /* =================================
-   TABLET RESPONSIVE
+   TABLET & UP (min-width: 40rem / 640px+)
 ================================= */
 @media (min-width: 40rem) {
 
+    .site-header {
+        padding: 0.85rem 1.25rem;
+    }
+
+    .header-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
     .school-logo {
-        width: 60px;
-        height: 60px;
+        width: 56px;
+        height: 56px;
     }
 
     .site-header h1 {
-        font-size: 1.35rem;
+        white-space: nowrap;
     }
 
-    #notices {
-        grid-template-columns: repeat(2, 1fr);
+    nav {
+        width: auto;
     }
 
-    .gallery-container {
-        grid-template-columns: repeat(2, 1fr);
+    nav ul {
+        justify-content: flex-end;
+        gap: 1.15rem;
+    }
+
+    .hero-banner {
+        padding: 2.8rem 1.2rem 3.2rem;
+    }
+
+    .hero-wave {
+        width: 240px;
+        height: 95px;
+    }
+
+    .wave-left {
+        left: -50px;
+    }
+
+    .wave-right {
+        right: -50px;
+    }
+
+    .hero-logo {
+        width: 112px;
+        height: 112px;
     }
 
     main {
+        width: min(100% - 2rem, 75rem);
+        margin: 2.5rem auto;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+    }
+
+    #notices {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gallery-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    form {
+        aspect-ratio: 1 / 1;
+    }
+
+    table {
+        font-size: 0.95rem;
+    }
+
+    th,
+    td {
+        padding: 0.9rem;
     }
 }
 
 
 /* =================================
-   DESKTOP RESPONSIVE
+   DESKTOP & UP (min-width: 64rem / 1024px+)
 ================================= */
 @media (min-width: 64rem) {
 
@@ -520,64 +661,7 @@ footer p {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    #notices h2 {
-        grid-column: 1 / -1;
-    }
-
     .gallery-container {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-}
-
-
-/* =================================
-   MOBILE RESPONSIVE
-================================= */
-@media (max-width: 39.99rem) {
-
-    .header-inner {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .school-brand {
-        justify-content: flex-start;
-        text-align: left;
-    }
-
-    .school-logo {
-        width: 50px;
-        height: 50px;
-    }
-
-    .site-header h1 {
-        font-size: 1.05rem;
-        max-width: 18rem;
-    }
-
-    nav {
-        width: 100%;
-    }
-
-    nav ul {
-        justify-content: flex-start;
-    }
-
-    main {
-        margin: 1.5rem auto;
-    }
-
-    table {
-        font-size: 0.85rem;
-    }
-
-    th,
-    td {
-        padding: 0.6rem;
-    }
-
-    body {
-        background-attachment: scroll;
     }
 }
