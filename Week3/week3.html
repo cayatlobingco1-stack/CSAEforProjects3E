@@ -16,14 +16,14 @@
 
 <body>
 
-    <!-- HEADER (Flexbox) -->
+    <!-- TOP HEADER (Flexbox) -->
     <header class="site-header">
-
         <div class="header-inner">
+            <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Hide or show sidebar" aria-expanded="true">
+                ☰
+            </button>
 
-            <!-- SCHOOL LOGO AND NAME -->
             <div class="school-brand">
-
                 <img src="svhs-la-logo.png"
                      alt="Santol Vocational High School Logo"
                      class="school-logo">
@@ -32,35 +32,50 @@
                     <span class="republic-text">REPUBLIC OF THE PHILIPPINES • DEPED</span>
                     <h1>Santol Vocational High School - Liguay Annex</h1>
                 </div>
-
             </div>
-
-            <!-- NAVIGATION -->
-            <nav aria-label="Main">
-                <ul>
-                    <li><a href="#notices">Notices</a></li>
-                    <li><a href="#gallery">Gallery</a></li>
-                    <li><a href="#deadlines">Deadlines</a></li>
-                    <li><a href="#submit">Post a Notice</a></li>
-                </ul>
-            </nav>
-
         </div>
-
     </header>
 
 
-    <!-- HERO / WELCOME BANNER -->
-    <section class="hero-banner" aria-label="Welcome Banner">
+    <!-- EDGE-TO-EDGE LEFT SIDEBAR (Pwedeng itago / ipakita) -->
+    <aside class="left-sidebar" id="leftSidebar" aria-label="Sidebar Navigation">
+        <nav aria-label="Main">
+            <p class="sidebar-label">Menu</p>
+            <ul class="nav-list">
+                <li>
+                    <a href="#notices" class="nav-item active" data-target="notices">
+                        <span class="nav-icon" aria-hidden="true">📌</span>
+                        <span>Notices</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#gallery" class="nav-item" data-target="gallery">
+                        <span class="nav-icon" aria-hidden="true">🖼️</span>
+                        <span>Gallery</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#deadlines" class="nav-item" data-target="deadlines">
+                        <span class="nav-icon" aria-hidden="true">📅</span>
+                        <span>Deadlines</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#submit" class="nav-item" data-target="submit">
+                        <span class="nav-icon" aria-hidden="true">✉️</span>
+                        <span>Post a Notice</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
 
-        <div class="hero-wave wave-left" aria-hidden="true"></div>
-        <div class="hero-wave wave-right" aria-hidden="true"></div>
 
-        <div class="hero-content">
-            <img src="svhs-la-logo.png"
-                 alt="SVHS-LA Official Seal"
-                 class="hero-logo">
+    <!-- PAGE AREAS (Grid) -->
+    <div class="page-wrapper" id="pageWrapper">
 
+        <!-- WELCOME TEXT ONLY -->
+        <div class="welcome-text-block">
             <p class="hero-welcome">Welcome to</p>
 
             <h2 class="hero-school-name">
@@ -71,170 +86,306 @@
             <p class="hero-tagline">where we strengthen values through leadership and action!</p>
         </div>
 
-    </section>
 
+        <!-- RIGHT CONTENT AREA -->
+        <main class="content-area">
 
-    <!-- MAIN CONTENT (Grid) -->
-    <main>
-
-        <!-- NOTICES SECTION (Grid) -->
-        <section id="notices">
-
-            <h2>Latest Notices</h2>
-
-            <article class="notice">
-                <h3>Umali kayo, Manbasa tako!</h3>
-                <p>
-                    SVHS-LA, headed by School Principal I Ma'am Gina M. Perez,
-                    is in full support of the Santol District Reading Initiative
-                    to hone the literacy skills of every learner.
-                </p>
-            </article>
-
-            <article class="notice">
-                <h3>District Reading Assessment</h3>
-                <p>
-                    School heads across the elementary and secondary departments,
-                    led by Public Schools District Supervisor Dr. Aidena L. Nuesca,
-                    personally shared their time to conduct the reading assessment
-                    for our learners.
-                </p>
-            </article>
-
-            <article class="notice">
-                <h3>LUSDO ICT Section Technical Visit</h3>
-                <p>
-                    SVHS-LA, led by Ma'am Gina Perez, welcomed the LUSDO ICT
-                    Section headed by Sir Michael Morales on November 24, 2026
-                    for technical assistance and validation of TALA enrollment,
-                    distributed LAPEL, and biometrics.
-                </p>
-            </article>
-
-        </section>
-
-
-        <!-- CAMPUS GALLERY -->
-        <section id="gallery">
-
-            <h2>Campus Gallery</h2>
-
-            <div class="gallery-container">
-
-                <img src="coveredCourt.jpg"
-                     alt="Santol Vocational High School campus">
-
-                <img src="room.jpg"
-                     alt="School entrance">
-
-                <img src="svhs.jpg"
-                     alt="School building">
-
-            </div>
-
-        </section>
-
-
-        <!-- DEADLINES SECTION -->
-        <section id="deadlines">
-
-            <h2>Upcoming Deadlines</h2>
-
-            <table>
-
-                <caption>Deadlines this month</caption>
-
-                <thead>
-                    <tr>
-                        <th scope="col">Activity</th>
-                        <th scope="col">Date</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    <tr>
-                        <td>Enrollment ends</td>
-                        <td>20 January</td>
-                    </tr>
-
-                    <tr>
-                        <td>Programming contest registration</td>
-                        <td>25 January</td>
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </section>
-
-
-        <!-- POST NOTICE SECTION -->
-        <section id="submit">
-
-            <h2>Post a Notice</h2>
-
-            <form action="#" method="post">
-
-                <p>
-                    <label for="title">Title</label>
-                    <input type="text"
-                           id="title"
-                           name="title"
-                           required
-                           maxlength="100">
-                </p>
-
-                <div class="form-row">
-                    <p>
-                        <label for="category">Category</label>
-                        <select id="category" name="category">
-                            <option value="academic">Academic</option>
-                            <option value="event">Event</option>
-                            <option value="general">General</option>
-                        </select>
-                    </p>
-
-                    <p>
-                        <label for="date">Date</label>
-                        <input type="date"
-                               id="date"
-                               name="date">
-                    </p>
+            <!-- NOTICES SECTION -->
+            <section id="notices" class="content-panel active">
+                <div class="panel-header">
+                    <h2>Latest Notices</h2>
                 </div>
 
-                <p>
-                    <label for="message">Message</label>
-                    <textarea id="message"
-                              name="message"
-                              rows="2"
-                              required></textarea>
-                </p>
+                <div class="notices-grid">
+                    <article class="notice">
+                        <h3>Umali kayo, Manbasa tako!</h3>
+                        <p>
+                            SVHS-LA, headed by School Principal I Ma'am Gina M. Perez,
+                            is in full support of the Santol District Reading Initiative
+                            to hone the literacy skills of every learner.
+                        </p>
+                    </article>
 
-                <p>
-                    <label for="email">Your Email</label>
-                    <input type="email"
-                           id="email"
-                           name="email"
-                           required>
-                </p>
+                    <article class="notice">
+                        <h3>District Reading Assessment</h3>
+                        <p>
+                            School heads across the elementary and secondary departments,
+                            led by Public Schools District Supervisor Dr. Aidena L. Nuesca,
+                            personally shared their time to conduct the reading assessment
+                            for our learners.
+                        </p>
+                    </article>
 
-                <button type="submit">Post Notice</button>
+                    <article class="notice">
+                        <h3>LUSDO ICT Section Technical Visit</h3>
+                        <p>
+                            SVHS-LA, led by Ma'am Gina Perez, welcomed the LUSDO ICT
+                            Section headed by Sir Michael Morales on November 24, 2026
+                            for technical assistance and validation of TALA enrollment,
+                            distributed LAPEL, and biometrics.
+                        </p>
+                    </article>
+                </div>
+            </section>
 
-            </form>
 
-        </section>
+            <!-- CAMPUS GALLERY -->
+            <section id="gallery" class="content-panel">
+                <div class="panel-header">
+                    <h2>Campus Gallery</h2>
+                </div>
 
-    </main>
+                <div class="gallery-container">
+                    <figure class="gallery-item">
+                        <img src="coveredCourt.jpg"
+                             alt="Santol Vocational High School campus"
+                             data-desc="Main covered court used for assemblies, sports, and school events."
+                             class="popup-trigger"
+                             data-index="0">
+                        <figcaption class="gallery-caption">
+                            <strong>Covered Court</strong>
+                            <span>Main venue for school programs and sports activities.</span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <img src="room.jpg"
+                             alt="School entrance"
+                             data-desc="School entrance and classroom hallway welcoming learners daily."
+                             class="popup-trigger"
+                             data-index="1">
+                        <figcaption class="gallery-caption">
+                            <strong>Campus Entrance & Rooms</strong>
+                            <span>Welcoming learning spaces for SVHS-LA students.</span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <img src="flag.jpg"
+                             alt="School building"
+                             data-desc="Santol Vocational High School - Liguay Annex main building."
+                             class="popup-trigger"
+                             data-index="2">
+                        <figcaption class="gallery-caption">
+                            <strong>SVHS Flagpole</strong>
+                            <span>The heart of the campus where students and faculty gather in unity, discipline, and school pride.</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </section>
 
 
-    <!-- FOOTER -->
-    <footer>
+            <!-- DEADLINES SECTION -->
+            <section id="deadlines" class="content-panel">
+                <div class="panel-header">
+                    <h2>Upcoming Deadlines</h2>
+                </div>
 
-        <p>Santol Vocational High School - Liguay Annex</p>
+                <table>
+                    <caption>Deadlines this month</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Activity</th>
+                            <th scope="col">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Last day of the DepEd Grade 10 NCAE testing window.</td>
+                            <td>December 16, 2026</td>
+                        </tr>
+                        <tr>
+                            <td>Completion of Term 2 Examinations</td>
+                            <td>December 14-16, 2026</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
 
-    </footer>
+
+            <!-- POST NOTICE SECTION -->
+            <section id="submit" class="content-panel">
+                <div class="panel-header">
+                    <h2>Post a Notice</h2>
+                </div>
+
+                <form action="#" method="post">
+                    <p>
+                        <label for="title">Title</label>
+                        <input type="text"
+                               id="title"
+                               name="title"
+                               required
+                               maxlength="100">
+                    </p>
+
+                    <div class="form-row">
+                        <p>
+                            <label for="category">Category</label>
+                            <select id="category" name="category">
+                                <option value="academic">Academic</option>
+                                <option value="event">Event</option>
+                                <option value="general">General</option>
+                            </select>
+                        </p>
+
+                        <p>
+                            <label for="date">Date</label>
+                            <input type="date"
+                                   id="date"
+                                   name="date">
+                        </p>
+                    </div>
+
+                    <p>
+                        <label for="message">Message</label>
+                        <textarea id="message"
+                                  name="message"
+                                  rows="3"
+                                  required></textarea>
+                    </p>
+
+                    <p>
+                        <label for="email">Your Email</label>
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               required>
+                    </p>
+
+                    <button type="submit">Post Notice</button>
+                </form>
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>Santol Vocational High School - Liguay Annex</p>
+        </footer>
+
+    </div>
+
+
+    <!-- POP-UP PHOTO LIGHTBOX MODAL -->
+    <div id="photoModal" class="photo-modal" role="dialog" aria-modal="true" aria-label="Photo Viewer" hidden>
+        <div class="photo-modal-backdrop"></div>
+
+        <div class="photo-modal-card">
+            <button type="button" class="modal-close" aria-label="Close photo viewer">×</button>
+
+            <button type="button" class="modal-nav modal-prev" aria-label="Previous photo">❮</button>
+            <button type="button" class="modal-nav modal-next" aria-label="Next photo">❯</button>
+
+            <img id="modalImage" src="" alt="">
+            <p id="modalCaption" class="modal-caption"></p>
+        </div>
+    </div>
+
+
+    <!-- SCRIPTS -->
+    <script>
+        // HIDE / SHOW SIDEBAR
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('leftSidebar');
+        const pageWrapper = document.getElementById('pageWrapper');
+
+        function setSidebarHidden(hidden) {
+            sidebar.classList.toggle('hidden', hidden);
+            pageWrapper.classList.toggle('sidebar-hidden', hidden);
+            sidebarToggle.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+        }
+
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', () => {
+                const isHidden = !sidebar.classList.contains('hidden');
+                setSidebarHidden(isHidden);
+            });
+        }
+
+        // LEFT SIDEBAR POP-UP SWITCHING
+        const navItems = document.querySelectorAll('.nav-item');
+        const panels = document.querySelectorAll('.content-panel');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                navItems.forEach(nav => nav.classList.remove('active'));
+                panels.forEach(panel => panel.classList.remove('active'));
+
+                item.classList.add('active');
+                const targetId = item.getAttribute('data-target');
+                const targetPanel = document.getElementById(targetId);
+
+                if (targetPanel) {
+                    targetPanel.classList.add('active');
+                }
+            });
+        });
+
+        // POP-UP PHOTO VIEWER WITH PREV / NEXT
+        const galleryImages = Array.from(document.querySelectorAll('.popup-trigger'));
+        const modal = document.getElementById('photoModal');
+        const modalImg = document.getElementById('modalImage');
+        const modalCaption = document.getElementById('modalCaption');
+        const closeModalBtn = document.querySelector('.modal-close');
+        const prevPhotoBtn = document.querySelector('.modal-prev');
+        const nextPhotoBtn = document.querySelector('.modal-next');
+        const backdrop = document.querySelector('.photo-modal-backdrop');
+
+        let activePhotoIndex = 0;
+
+        function updateModalPhoto(index) {
+            if (!galleryImages.length) return;
+            activePhotoIndex = (index + galleryImages.length) % galleryImages.length;
+            const img = galleryImages[activePhotoIndex];
+            const title = img.getAttribute('alt') || 'Photo';
+            const desc = img.getAttribute('data-desc') || '';
+
+            modalImg.src = img.getAttribute('src');
+            modalImg.alt = title;
+            modalCaption.textContent = desc
+                ? `${title} — ${desc} (${activePhotoIndex + 1} / ${galleryImages.length})`
+                : `${title} (${activePhotoIndex + 1} / ${galleryImages.length})`;
+        }
+
+        function openModal(index) {
+            updateModalPhoto(index);
+            modal.hidden = false;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.hidden = true;
+            document.body.style.overflow = '';
+        }
+
+        galleryImages.forEach((img, idx) => {
+            img.addEventListener('click', () => openModal(idx));
+        });
+
+        closeModalBtn.addEventListener('click', closeModal);
+        backdrop.addEventListener('click', closeModal);
+
+        prevPhotoBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            updateModalPhoto(activePhotoIndex - 1);
+        });
+
+        nextPhotoBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            updateModalPhoto(activePhotoIndex + 1);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (modal.hidden) return;
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'ArrowLeft') updateModalPhoto(activePhotoIndex - 1);
+            if (e.key === 'ArrowRight') updateModalPhoto(activePhotoIndex + 1);
+        });
+    </script>
 
 </body>
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="utf-8">
@@ -17,410 +17,372 @@
 
 <body>
 
-    <!-- NORMAL LOADING SPLASH -->
-    <div id="splashScreen" class="splash-screen" aria-label="Loading">
-        <div class="splash-loader">
-            <div class="spinner" aria-hidden="true"></div>
-            <p>Loading...</p>
+    <!-- SPLASH LOADING SCREEN -->
+    <div id="splashScreen" class="splash-screen" role="status" aria-live="polite">
+        <div class="splash-card">
+            <img src="svhs-la-logo.png" alt="SVHS-LA Logo" class="splash-logo">
+            <p class="splash-title">Santol Vocational High School - Liguay Annex</p>
+            <p class="splash-sub">Loading campus portal...</p>
+            <div class="splash-bar"><span class="splash-progress"></span></div>
+            <button type="button" id="skipSplashBtn" class="splash-skip">Continue</button>
         </div>
     </div>
 
-    <!-- PAGE WRAPPER (Magba-blur kapag bukas ang Login/Register modal) -->
-    <div id="pageContent" class="page-wrapper">
 
-        <!-- TOP UTILITY BAR -->
-        <div class="top-utility-bar">
-            <div class="top-utility-inner">
-                <div class="utility-links">
-                    <a href="#home">GOVPH</a>
-                    <a href="#about">About SVHS-LA</a>
-                    <a href="#notices">School Transparency</a>
-                    <a href="#programs">Academic Track</a>
-                    <a href="#contact">Campus Office</a>
+    <!-- TOP HEADER (Flexbox) -->
+    <header class="site-header">
+        <div class="header-inner">
+            <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Hide or show sidebar" aria-expanded="true">
+                ☰
+            </button>
+
+            <div class="school-brand">
+                <img src="svhs-la-logo.png"
+                     alt="Santol Vocational High School Logo"
+                     class="school-logo">
+
+                <div class="brand-text">
+                    <span class="republic-text">REPUBLIC OF THE PHILIPPINES • DEPED</span>
+                    <h1>Santol Vocational High School - Liguay Annex</h1>
                 </div>
-                <div class="utility-actions">
-                    <button type="button"
-                            id="openLoginBtn"
-                            class="utility-btn">
-                        Log In
-                    </button>
-                    <button type="button"
-                            id="openRegisterBtn"
-                            class="utility-btn utility-register-btn">
-                        Register
-                    </button>
-                    <button type="button"
-                            id="themeToggle"
-                            class="theme-toggle-btn"
-                            aria-label="Toggle Dark and Light Mode"
-                            title="Toggle Dark / Light Mode">
-                        🌙
-                    </button>
-                </div>
+            </div>
+
+            <div class="header-actions">
+                <label class="search-box" aria-label="Search portal">
+                    <span class="search-icon" aria-hidden="true">🔍</span>
+                    <input type="search" id="portalSearch" placeholder="Search info..." autocomplete="off">
+                </label>
+
+                <button type="button" id="themeToggle" class="action-btn" aria-label="Switch light or dark mode">
+                    🌙 Dark Mode
+                </button>
+
+                <button type="button" id="authBtn" class="action-btn action-btn-accent">
+                    👤 Log In
+                </button>
             </div>
         </div>
 
-        <!-- HEADER (Brand + Main Green Navigation) -->
-        <header id="home" class="site-header">
-
-            <div class="header-brand-row">
-                <div class="header-inner">
-                    <div class="school-brand">
-                        <img src="svhs-la-logo.png"
-                             alt="Santol Vocational High School Logo"
-                             class="school-logo">
-
-                        <div class="brand-text">
-                            <span class="republic-text">REPUBLIC OF THE PHILIPPINES • DEPED</span>
-                            <h1>Santol Vocational High School - Liguay Annex</h1>
-                            <span class="school-sub">BARANGAY LIGUAY, PUGUIL, SANTOL, LA UNION</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- GREEN MAIN NAVIGATION BAR WITH DROPDOWNS -->
-            <nav class="main-nav" aria-label="Main">
-                <div class="nav-inner">
-                    <ul class="nav-list">
-                        <li class="has-dropdown">
-                            <button type="button" class="nav-trigger" aria-expanded="false">
-                                About Us <span class="caret" aria-hidden="true">▾</span>
-                            </button>
-                            <ul class="dropdown-menu">
-                                <li><a href="#about">School Profile & Mission</a></li>
-                                <li><a href="#gallery">Campus Gallery</a></li>
-                                <li><a href="#contact">Contact Information</a></li>
-                            </ul>
-                        </li>
-
-                        <li class="has-dropdown">
-                            <button type="button" class="nav-trigger" aria-expanded="false">
-                                Notices <span class="caret" aria-hidden="true">▾</span>
-                            </button>
-                            <ul class="dropdown-menu">
-                                <li><a href="#notices">Latest Notices</a></li>
-                                <li><a href="#submit">Post a Notice</a></li>
-                            </ul>
-                        </li>
-
-                        <li class="has-dropdown">
-                            <button type="button" class="nav-trigger" aria-expanded="false">
-                                Programs <span class="caret" aria-hidden="true">▾</span>
-                            </button>
-                            <ul class="dropdown-menu">
-                                <li><a href="#programs">Grades 7 – 10 (JHS)</a></li>
-                                <li><a href="#programs">Grades 11 – 12 (SHS)</a></li>
-                                <li><a href="#programs">K–12 Academic Track (ACADS)</a></li>
-                            </ul>
-                        </li>
-
-                        <li class="has-dropdown">
-                            <button type="button" class="nav-trigger" aria-expanded="false">
-                                Announcements <span class="caret" aria-hidden="true">▾</span>
-                            </button>
-                            <ul class="dropdown-menu">
-                                <li><a href="#announcements">School Announcements</a></li>
-                                <li><a href="#deadlines">Upcoming Deadlines</a></li>
-                            </ul>
-                        </li>
-
-                        <li><a href="#gallery" class="nav-link">Gallery</a></li>
-                        <li><a href="#deadlines" class="nav-link">Deadlines</a></li>
-                    </ul>
-                </div>
-            </nav>
-
-        </header>
+        <!-- SEARCH RESULTS DROPDOWN -->
+        <div id="searchResults" class="search-results" hidden></div>
+    </header>
 
 
-        <!-- HERO / WELCOME BANNER (Full-width Laptop Fit) -->
-        <section class="hero-banner" aria-label="Welcome Banner">
+    <!-- EDGE-TO-EDGE LEFT SIDEBAR -->
+    <aside class="left-sidebar" id="leftSidebar" aria-label="Sidebar Navigation">
+        <nav aria-label="Main">
+            <p class="sidebar-label">Menu</p>
+            <ul class="nav-list">
+                <li>
+                    <a href="#home" class="nav-item active" data-target="all">
+                        <span class="nav-icon" aria-hidden="true">🏠</span>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#about-us" class="nav-item" data-target="about-us">
+                        <span class="nav-icon" aria-hidden="true">📖</span>
+                        <span>About Us</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#programs" class="nav-item" data-target="programs">
+                        <span class="nav-icon" aria-hidden="true">🎓</span>
+                        <span>Programs</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#notices" class="nav-item" data-target="notices">
+                        <span class="nav-icon" aria-hidden="true">📌</span>
+                        <span>Notices</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#gallery" class="nav-item" data-target="gallery">
+                        <span class="nav-icon" aria-hidden="true">🖼️</span>
+                        <span>Gallery</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#deadlines" class="nav-item" data-target="deadlines">
+                        <span class="nav-icon" aria-hidden="true">📅</span>
+                        <span>Deadlines</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#about" class="nav-item" data-target="about">
+                        <span class="nav-icon" aria-hidden="true">🏫</span>
+                        <span>School Info & Contact</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#submit" class="nav-item" data-target="submit">
+                        <span class="nav-icon" aria-hidden="true">✉️</span>
+                        <span>Post a Notice</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
 
-            <div class="hero-wave wave-left" aria-hidden="true"></div>
-            <div class="hero-wave wave-right" aria-hidden="true"></div>
 
-            <div class="hero-content">
-                <img src="svhs-la-logo.png"
-                     alt="SVHS-LA Official Seal"
-                     class="hero-logo">
+    <!-- PAGE AREAS (Grid) -->
+    <div class="page-wrapper" id="pageWrapper">
 
-                <p class="hero-welcome">Welcome to</p>
+        <!-- WELCOME TEXT ONLY -->
+        <div class="welcome-text-block">
+            <p class="hero-welcome">Welcome to</p>
 
-                <h2 class="hero-school-name">
-                    SANTOL VOCATIONAL HIGH SCHOOL
-                    <span>LIGUAY ANNEX</span>
-                </h2>
+            <h2 class="hero-school-name">
+                SANTOL VOCATIONAL HIGH SCHOOL
+                <span>LIGUAY ANNEX</span>
+            </h2>
 
-                <p class="hero-tagline">where we strengthen values through leadership and action!</p>
-            </div>
-
-        </section>
+            <p class="hero-tagline">where we strengthen values through leadership and action!</p>
+        </div>
 
 
-        <!-- MAIN CONTENT (Grid) -->
-        <main>
+        <!-- SECTIONS AREA (Grid) -->
+        <main class="content-area" id="allSectionsContainer">
 
             <!-- ABOUT US SECTION -->
-            <section id="about">
+            <section id="about-us" class="content-panel searchable-item" data-title="About Us">
+                <div class="panel-header">
+                    <h2>About Us</h2>
+                </div>
 
-                <h2>About Us</h2>
-
-                <div class="about-grid">
-                    <article class="about-card">
-                        <h3>Our School</h3>
+                <div class="info-grid">
+                    <article class="info-card searchable-item" data-title="Who We Are">
+                        <h3>Who We Are</h3>
                         <p>
-                            Santol Vocational High School – Liguay Annex (SVHS-LA) is a public
-                            secondary school under the Department of Education located in
-                            Barangay Liguay,Puguil, Santol, La Union, serving Junior and Senior High
-                            School learners from Grade 7 to Grade 12.
+                            Situated in the upland community of Sitio Liguay, Puguil, Santol, La Union, our school is a dedicated learning sanctuary for youth across surrounding mountain barangays and sitios. Surrounded by majestic peaks, we hone our learners' academic, vocational, and leadership skills—helping them unlock their full potential.
+                            Driven by the perseverance of students who hike over an hour daily to attend classes, we remain committed to strengthening values through leadership and action.
                         </p>
                     </article>
 
-                    <article class="about-card">
-                        <h3>Core Commitment</h3>
+                    <article class="info-card searchable-item" data-title="Mission & Vision">
+                        <h3>Mission & Vision</h3>
                         <p>
-                            Guided by strong community partnership and school leadership,
-                            SVHS-LA nurtures academic excellence, literacy, digital readiness,
-                            and character formation—strengthening values through leadership
-                            and action.
+                            We nurture learners in a safe, supportive, and values-driven environment so they grow into
+                            capable, responsible, and service-oriented leaders.
+                        </p>
+                    </article>
+
+                    <article class="info-card searchable-item" data-title="Leadership & Action">
+                        <h3>Leadership & Action</h3>
+                        <p>
+                            Guided by our motto of strengthening values through leadership and action, our school community
+                            actively supports reading initiatives, student programs, and digital learning.
                         </p>
                     </article>
                 </div>
-
             </section>
 
 
-            <!-- NOTICES SECTION (Grid) -->
-            <section id="notices">
-
-                <h2>Latest Notices</h2>
-
-                <article class="notice">
-                    <h3>Umali kayo, Manbasa tako!</h3>
-                    <p>
-                        SVHS-LA, headed by School Principal I Ma'am Gina M. Perez,
-                        is in full support of the Santol District Reading Initiative
-                        to hone the literacy skills of every learner.
-                    </p>
-                    <span class="notice-badge">Academic</span>
-                </article>
-
-                <article class="notice">
-                    <h3>District Reading Assessment</h3>
-                    <p>
-                        School heads across the elementary and secondary departments,
-                        led by Public Schools District Supervisor Dr. Aidena L. Nuesca,
-                        personally shared their time to conduct the reading assessment
-                        for our learners.
-                    </p>
-                    <span class="notice-badge">Event</span>
-                </article>
-
-                <article class="notice">
-                    <h3>LUSDO ICT Section Technical Visit</h3>
-                    <p>
-                        SVHS-LA, led by Ma'am Gina Perez, welcomed the LUSDO ICT
-                        Section headed by Sir Michael Morales on November 24, 2026
-                        for technical assistance and validation of TALA enrollment,
-                        distributed LAPEL, and biometrics.
-                    </p>
-                    <span class="notice-badge">General</span>
-                </article>
-
-            </section>
-
-
-            <!-- PROGRAMS & K-12 TRACK SECTION (Grade 7 - 12) -->
-            <section id="programs">
-
-                <h2>Programs Offered</h2>
+            <!-- PROGRAMS SECTION (GRADE 7 TO K-12) -->
+            <section id="programs" class="content-panel searchable-item" data-title="Programs Offered ">
+                <div class="panel-header">
+                    <h2>Programs Offered</h2>
+                </div>
 
                 <div class="programs-grid">
-                    <article class="program-card">
-                        <span class="program-level">Grades 7 – 10</span>
+                    <article class="program-card searchable-item" data-title="Junior High School (Grades 7 – 10)">
+                        <span class="program-badge">Grades 7 – 10 • JHS</span>
                         <h3>Junior High School (JHS)</h3>
                         <p>
-                            At Santol Vocational High School – Liguay Annex, our Junior High School program equips Grade 7 to Grade 10 learners with a well-rounded secondary education.
+                            A four-year DepEd secondary program building strong foundations in core academic subjects,
+                            exploratory Technology and Livelihood Education (TLE), values formation, and student leadership
+                            for Grade 7 to Grade 10 learners.
                         </p>
+                        <ul class="program-list">
+                            <li><strong>Grade 7 & 8:</strong> Core Academic Subjects & Exploratory TLE</li>
+                            <li><strong>Grade 9 & 10:</strong> Specialized TLE Skills, NCAE Preparation & Career Guidance</li>
+                        </ul>
                     </article>
 
-                    <article class="program-card program-highlight">
-                        <span class="program-level">Grades 11 – 12 • K–12 Track</span>
-                        <h3>Senior High School – Academic Track (ACADS)</h3>
+                    <article class="program-card program-featured searchable-item" data-title="Senior High School (Grades 11 – 12 / K-12)">
+                        <span class="program-badge">Grades 11 – 12 • K–12</span>
+                        <h3>Senior High School (SHS) – Academic & TVL</h3>
                         <p>
-                            Prepares Grade 11 and Grade 12 learners for higher education
-                            through specialized academic strands:
+                            Completes the K–12 basic education curriculum for Grade 11 and Grade 12 learners, equipping
+                            graduates for higher education, entrepreneurship, or employment through specialized tracks:
                         </p>
-                        <ul class="strand-list">
-                            <li><strong>STEM</strong> – Science, Technology, Engineering, and Mathematics</li>
-                            <li><strong>ABM</strong> – Accountancy, Business, and Management</li>
-                            <li><strong>HUMSS</strong> – Humanities and Social Sciences</li>
+                        <ul class="program-list">
                             <li><strong>GAS</strong> – General Academic Strand</li>
+                            <li><strong>HUMSS</strong> – Humanities and Social Sciences</li>
                         </ul>
                     </article>
                 </div>
-
             </section>
 
 
-            <!-- ANNOUNCEMENTS SECTION -->
-            <section id="announcements">
+            <!-- NOTICES SECTION -->
+            <section id="notices" class="content-panel searchable-item" data-title="Latest Notices">
+                <div class="panel-header">
+                    <h2>Latest Notices</h2>
+                </div>
 
-                <h2>Announcements</h2>
-
-                <div class="announcements-list">
-                    <article class="announcement-card">
-                        <h3>Mid-Year Learner & Parent Orientation</h3>
+                <div class="notices-grid" id="noticesGrid">
+                    <article class="notice searchable-item" data-title="Umali kayo, Manbasa tako!">
+                        <h3>Umali kayo, Manbasa tako!</h3>
                         <p>
-                            Parents and guardians are invited to attend the upcoming
-                            school orientation for updated class schedules, learner
-                            support programs, and campus guidelines.
+                            SVHS-LA, headed by School Principal I Ma'am Gina M. Perez,
+                            is in full support of the Santol District Reading Initiative
+                            to hone the literacy skills of every learner.
                         </p>
                     </article>
 
-                    <article class="announcement-card">
-                        <h3>Holiday Break and Year-End School Activities</h3>
+                    <article class="notice searchable-item" data-title="District Reading Assessment">
+                        <h3>District Reading Assessment</h3>
                         <p>
-                            Please be informed that classes will be suspended starting December 16, 2026 in observance of the Christmas and New Year holiday break. Regular classes will resume on January 4, 2027.
+                            School heads across the elementary and secondary departments,
+                            led by Public Schools District Supervisor Dr. Aidena L. Nuesca,
+                            personally shared their time to conduct the reading assessment
+                            for our learners.
+                        </p>
+                    </article>
 
-Prior to the break, all learners are encouraged to participate in our Campus Year-End Outreach and Leadership Activity on December 15, 2026—putting our values into action for the Liguay community. Wishing all learners, parents, and staff a safe and meaningful holiday season!
+                    <article class="notice searchable-item" data-title="LUSDO ICT Section Technical Visit">
+                        <h3>LUSDO ICT Section Technical Visit</h3>
+                        <p>
+                            SVHS-LA, led by Ma'am Gina Perez, welcomed the LUSDO ICT
+                            Section headed by Sir Michael Morales on November 24, 2026
+                            for technical assistance and validation of TALA enrollment,
+                            distributed LAPEL, and biometrics.
                         </p>
                     </article>
                 </div>
-
             </section>
 
 
             <!-- CAMPUS GALLERY -->
-            <section id="gallery">
-
-                <h2>Campus Gallery</h2>
-
-                <div class="gallery-container">
-
-                    <img src="coveredCourt.jpg"
-                         alt="Santol Vocational High School campus">
-
-                    <img src="room.jpg"
-                         alt="School entrance">
-
-                    <img src="svhs.jpg"
-                         alt="School building">
-
+            <section id="gallery" class="content-panel searchable-item" data-title="Campus Gallery">
+                <div class="panel-header">
+                    <h2>Campus Gallery</h2>
                 </div>
 
+                <div class="gallery-container">
+                    <figure class="gallery-item searchable-item" data-title="Covered Court">
+                        <img src="coveredCourt.jpg"
+                             alt="Santol Vocational High School campus"
+                             data-desc="Main covered court used for assemblies, sports, and school events."
+                             class="popup-trigger"
+                             data-index="0">
+                        <figcaption class="gallery-caption">
+                            <strong>Covered Court</strong>
+                            <span>Main venue for school programs and sports activities.</span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item searchable-item" data-title="Campus Entrance & Rooms">
+                        <img src="room.jpg"
+                             alt="School entrance"
+                             data-desc="School entrance and classroom hallway welcoming learners daily."
+                             class="popup-trigger"
+                             data-index="1">
+                        <figcaption class="gallery-caption">
+                            <strong>Campus Entrance & Rooms</strong>
+                            <span>Welcoming learning spaces for SVHS-LA students.</span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="gallery-item searchable-item" data-title="SVHS Flagpole">
+                        <img src="flag.jpg"
+                             alt="School building"
+                             data-desc="Santol Vocational High School - Liguay Annex main building."
+                             class="popup-trigger"
+                             data-index="2">
+                        <figcaption class="gallery-caption">
+                            <strong>SVHS Flagpole</strong>
+                            <span>The heart of the campus where students and faculty gather in unity, discipline, and school pride.</span>
+                        </figcaption>
+                    </figure>
+                </div>
             </section>
 
 
             <!-- DEADLINES SECTION -->
-            <section id="deadlines">
-
-                <h2>Upcoming Deadlines</h2>
+            <section id="deadlines" class="content-panel searchable-item" data-title="Upcoming Deadlines">
+                <div class="panel-header">
+                    <h2>Upcoming Deadlines</h2>
+                </div>
 
                 <table>
-
                     <caption>Deadlines this month</caption>
-
                     <thead>
                         <tr>
                             <th scope="col">Activity</th>
                             <th scope="col">Date</th>
                         </tr>
                     </thead>
-
                     <tbody>
-
-                        <tr>
-                            <td>Early Registration & Pre-Enrollment Forms (SY 2027–2028)
-                                Incoming Grade 7 & Grade 11
-                            </td>
-                            <td>December 18, 2026</td>
+                        <tr class="searchable-item" data-title="DepEd Grade 10 NCAE">
+                            <td>Last day of the DepEd Grade 10 NCAE testing window.</td>
+                            <td>December 16, 2026</td>
                         </tr>
-
-                        <tr>
-                            <td>SHS Work Immersion & Portfolio Requirements for
-                                Grade 12 Learners
-                            </td>
-                            <td>January 8, 2027</td>
+                        <tr class="searchable-item" data-title="Term 2 Examinations">
+                            <td>Completion of Term 2 Examinations</td>
+                            <td>December 14-16, 2026</td>
                         </tr>
-
                     </tbody>
-
                 </table>
-
             </section>
 
 
-            <!-- POST NOTICE SECTION -->
-            <section id="submit">
-
-                <h2>Post a Notice</h2>
-
-                <form id="noticeForm" action="#" method="post">
-
-                    <p>
-                        <label for="noticeTitle">Title</label>
-                        <input type="text"
-                               id="noticeTitle"
-                               name="title"
-                               required
-                               maxlength="100">
-                    </p>
-
-                    <div class="form-row">
-                        <p>
-                            <label for="noticeCategory">Category</label>
-                            <select id="noticeCategory" name="category">
-                                <option value="Academic">Academic</option>
-                                <option value="Event">Event</option>
-                                <option value="General">General</option>
-                            </select>
-                        </p>
-
-                        <p>
-                            <label for="noticeDate">Date</label>
-                            <input type="date"
-                                   id="noticeDate"
-                                   name="date">
-                        </p>
-                    </div>
-
-                    <p>
-                        <label for="noticeDescription">Message</label>
-                        <textarea id="noticeDescription"
-                                  name="message"
-                                  rows="2"
-                                  required></textarea>
-                    </p>
-
-                    <p>
-                        <label for="noticeEmail">Your Email</label>
-                        <input type="email"
-                               id="noticeEmail"
-                               name="email"
-                               required>
-                    </p>
-
-                    <button type="submit" class="submit-btn">Post Notice</button>
-
-                </form>
-
-            </section>
-
-
-            <!-- CONTACT INFORMATION SECTION -->
-            <section id="contact">
-
-                <h2>Contact Information</h2>
-
-                <div class="contact-card">
-                    <p><strong>School:</strong> Santol Vocational High School - Liguay Annex</p>
-                    <p><strong>Location:</strong> Barangay Liguay, Puguil, Santol, La Union</p>
-                    <p><strong>Office Hours:</strong> Monday – Friday, 8:00 AM – 5:00 PM</p>
-                    <p><strong>Email:</strong> svhs.liguayannex@deped.gov.ph</p>
+            <!-- ADDITIONAL INFO: SCHOOL INFO & CONTACT -->
+            <section id="about" class="content-panel searchable-item" data-title="School Info & Contact">
+                <div class="panel-header">
+                    <h2>School Info & Contact</h2>
                 </div>
 
+                <div class="info-grid">
+                    <article class="info-card searchable-item" data-title="Campus Location & Hours">
+                        <h3>Campus Location & Hours</h3>
+                        <p>Liguay, Puguil, Santol, La Union • Monday to Friday, 8:00 AM – 5:00 PM.</p>
+                    </article>
+
+                    <article class="info-card searchable-item" data-title="School Leadership">
+                        <h3>School Leadership</h3>
+                        <p>School Principal I: Ma'am Gina M. Perez • DepEd Santol District.</p>
+                    </article>
+
+                    <article class="info-card searchable-item" data-title="Email Address">
+                        <h3>Email Address:</h3>
+                        <p>svhsliguayannex@gmail.com</p>
+                    </article>
+                </div>
+            </section>
+
+
+            <!-- COMPACT POST NOTICE SECTION -->
+            <section id="submit" class="content-panel compact-panel searchable-item" data-title="Post a Notice">
+                <div class="panel-header">
+                    <h2>Post a Notice</h2>
+                </div>
+
+                <form id="noticeForm" action="#" method="post">
+                    <p>
+                        <label for="title">Title</label>
+                        <input type="text"
+                               id="title"
+                               name="title"
+                               required
+                               maxlength="100"
+                               placeholder="Enter notice title">
+                    </p>
+
+                    <p>
+                        <label for="message">Message</label>
+                        <textarea id="message"
+                                  name="message"
+                                  rows="2"
+                                  required
+                                  placeholder="Write your notice message..."></textarea>
+                    </p>
+
+                    <button type="submit" id="postNoticeBtn">Post Notice</button>
+                    <p id="noticeFeedback" class="notice-feedback" aria-live="polite"></p>
+                </form>
             </section>
 
         </main>
@@ -428,123 +390,84 @@ Prior to the break, all learners are encouraged to participate in our Campus Yea
 
         <!-- FOOTER -->
         <footer>
-
             <p>Santol Vocational High School - Liguay Annex</p>
-
         </footer>
 
     </div>
 
 
-    <!-- LOGIN MODAL (With Blurred Backdrop) -->
-    <div id="loginModal"
-         class="modal-overlay"
-         role="dialog"
-         aria-modal="true"
-         aria-labelledby="loginTitle">
+    <!-- POP-UP LOG IN / REGISTER MODAL -->
+    <div id="authModal" class="pop-modal auth-blur-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" hidden>
+        <div class="pop-modal-backdrop auth-backdrop"></div>
+        <div class="pop-modal-card pop-modal-auth">
+            <div class="auth-tabs" role="tablist">
+                <button type="button" id="tabLogin" class="auth-tab active" role="tab" aria-selected="true">Log In</button>
+                <button type="button" id="tabRegister" class="auth-tab" role="tab" aria-selected="false">Register</button>
+            </div>
 
-        <div class="modal-card">
-            <button type="button"
-                    class="modal-close"
-                    data-close-modal="loginModal"
-                    aria-label="Close Log In Modal">
-                ×
-            </button>
+            <h2 id="authModalTitle" class="modal-heading">Log In to SVHS-LA Portal</h2>
+            <p class="auth-note">Session does not save after reload — new users start fresh each run.</p>
 
-            <h2 id="loginTitle">Log In</h2>
-            <p class="modal-subtitle">Sign in to your SVHS-LA portal account.</p>
-
-            <form id="loginForm" class="modal-form">
+            <!-- LOGIN FORM -->
+            <form id="loginForm" class="auth-form">
                 <p>
-                    <label for="loginUsername">Username or Email</label>
-                    <input type="text" id="loginUsername" name="username" required>
+                    <label for="loginEmail">Registered Email</label>
+                    <input type="email" id="loginEmail" name="loginEmail" required placeholder="name@example.com">
                 </p>
-
                 <p>
                     <label for="loginPassword">Password</label>
-                    <input type="password" id="loginPassword" name="password" required>
+                    <input type="password" id="loginPassword" name="loginPassword" required placeholder="••••••••">
                 </p>
-
-                <button type="submit" class="submit-btn">Log In</button>
+                <button type="submit" class="auth-submit-btn">Log In</button>
             </form>
 
-            <p class="modal-switch">
-                Don't have an account?
-                <button type="button"
-                        id="switchToRegisterBtn"
-                        class="link-btn">
-                    Register here
-                </button>
-            </p>
+            <!-- REGISTER FORM -->
+            <form id="registerForm" class="auth-form" hidden>
+                <p>
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" name="regName" required placeholder="Juan Dela Cruz">
+                </p>
+                <p>
+                    <label for="regRole">Role</label>
+                    <select id="regRole" name="regRole">
+                        <option value="Student">Student</option>
+                        <option value="Teacher / Staff">Teacher / Staff</option>
+                        <option value="Parent / Guardian">Parent / Guardian</option>
+                    </select>
+                </p>
+                <p>
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" name="regEmail" required placeholder="juan@example.com">
+                </p>
+                <p>
+                    <label for="regPassword">Create Password</label>
+                    <input type="password" id="regPassword" name="regPassword" required minlength="6" placeholder="At least 6 characters">
+                </p>
+                <button type="submit" class="auth-submit-btn">Register Account</button>
+            </form>
 
-            <button type="button"
-                    class="back-home-btn"
-                    data-home-modal="loginModal">
-                Back to Home
+            <p id="authFeedback" class="auth-feedback" aria-live="polite"></p>
+
+            <button type="button" id="backToHomeBtn" class="back-home-btn">
+                ← Back to Home
             </button>
         </div>
-
     </div>
 
 
-    <!-- REGISTER MODAL (With Blurred Backdrop) -->
-    <div id="registerModal"
-         class="modal-overlay"
-         role="dialog"
-         aria-modal="true"
-         aria-labelledby="registerTitle">
+    <!-- POP-UP PHOTO LIGHTBOX MODAL -->
+    <div id="photoModal" class="pop-modal" role="dialog" aria-modal="true" aria-label="Photo Viewer" hidden>
+        <div class="pop-modal-backdrop" data-close-photo></div>
 
-        <div class="modal-card">
-            <button type="button"
-                    class="modal-close"
-                    data-close-modal="registerModal"
-                    aria-label="Close Register Modal">
-                ×
-            </button>
+        <div class="pop-modal-card pop-modal-photo">
+            <button type="button" class="modal-close" id="closePhotoModal" aria-label="Close photo viewer">×</button>
 
-            <h2 id="registerTitle">Register</h2>
-            <p class="modal-subtitle">Create a new account for SVHS-LA notices.</p>
+            <button type="button" class="modal-nav modal-prev" aria-label="Previous photo">❮</button>
+            <button type="button" class="modal-nav modal-next" aria-label="Next photo">❯</button>
 
-            <form id="registerForm" class="modal-form">
-                <p>
-                    <label for="registerName">Full Name</label>
-                    <input type="text" id="registerName" name="fullname" required>
-                </p>
-
-                <p>
-                    <label for="registerEmail">Email Address</label>
-                    <input type="email" id="registerEmail" name="email" required>
-                </p>
-
-                <p>
-                    <label for="registerPassword">Password</label>
-                    <input type="password" id="registerPassword" name="password" required>
-                </p>
-
-                <p>
-                    <label for="confirmPassword">Confirm Password</label>
-                    <input type="password" id="confirmPassword" name="confirmPassword" required>
-                </p>
-
-                <button type="submit" class="submit-btn">Register</button>
-            </form>
-
-            <p class="modal-switch">
-                Already have an account?
-                <button type="button"
-                        id="switchToLoginBtn"
-                        class="link-btn">
-                    Log in here
-                </button>
-            </p>
-
-            <button type="button"
-                    class="back-home-btn"
-                    data-home-modal="registerModal">
-                Back to Home
-            </button>
+            <img id="modalImage" src="" alt="">
+            <p id="modalCaption" class="modal-caption"></p>
         </div>
-
     </div>
 
 </body>

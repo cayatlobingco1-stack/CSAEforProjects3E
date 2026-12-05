@@ -1,232 +1,367 @@
-document.addEventListener("DOMContentLoaded", function () {
-    const splashScreen = document.getElementById("splashScreen");
-    const pageContent = document.getElementById("pageContent");
-    const loginModal = document.getElementById("loginModal");
-    const registerModal = document.getElementById("registerModal");
-    const openLoginBtn = document.getElementById("openLoginBtn");
-    const openRegisterBtn = document.getElementById("openRegisterBtn");
-    const switchToRegisterBtn = document.getElementById("switchToRegisterBtn");
-    const switchToLoginBtn = document.getElementById("switchToLoginBtn");
-    const toggleBtn = document.getElementById("themeToggle");
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. SPLASH LOADING SCREEN
+    const splashScreen = document.getElementById('splashScreen');
+    const skipSplashBtn = document.getElementById('skipSplashBtn');
 
-    /* Hide normal loading splash */
     function hideSplash() {
-        if (!splashScreen) return;
-        splashScreen.classList.add("hide");
+        if (!splashScreen || splashScreen.classList.contains('done')) return;
+        splashScreen.classList.add('done');
+        setTimeout(() => {
+            splashScreen.hidden = true;
+        }, 350);
     }
 
-    window.addEventListener("load", function () {
-        setTimeout(hideSplash, 500);
+    window.addEventListener('load', () => {
+        setTimeout(hideSplash, 1100);
+    });
+    setTimeout(hideSplash, 2500);
+    if (skipSplashBtn) skipSplashBtn.addEventListener('click', hideSplash);
+
+
+    // 2. LIGHT MODE & DARK MODE TOGGLE
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+
+    function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        localStorage.setItem('svhsTheme', theme);
+        if (themeToggle) {
+            themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+    }
+
+    applyTheme(localStorage.getItem('svhsTheme') || 'light');
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const current = htmlEl.getAttribute('data-theme');
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        });
+    }
+
+
+    // 3. HIDE / SHOW SIDEBAR
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('leftSidebar');
+    const pageWrapper = document.getElementById('pageWrapper');
+
+    function setSidebarHidden(hidden) {
+        if (!sidebar || !pageWrapper || !sidebarToggle) return;
+        sidebar.classList.toggle('hidden', hidden);
+        pageWrapper.classList.toggle('sidebar-hidden', hidden);
+        sidebarToggle.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+    }
+
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', () => {
+            const isHidden = !sidebar.classList.contains('hidden');
+            setSidebarHidden(isHidden);
+        });
+    }
+
+
+    // 4. NAVIGATOR SOLO SECTION VIEW
+    const navItems = document.querySelectorAll('.nav-item');
+    const allPanels = Array.from(document.querySelectorAll('.content-panel'));
+
+    function selectNavigatorView(target) {
+        navItems.forEach(nav => {
+            nav.classList.toggle('active', nav.getAttribute('data-target') === target);
+        });
+
+        if (target === 'all') {
+            allPanels.forEach(panel => panel.classList.remove('solo-hidden'));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+
+        const chosen = document.getElementById(target);
+        allPanels.forEach(panel => {
+            panel.classList.toggle('solo-hidden', panel.id !== target);
+        });
+
+        if (chosen) {
+            chosen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    navItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            e.preventDefault();
+            selectNavigatorView(item.getAttribute('data-target'));
+        });
     });
 
-    setTimeout(hideSplash, 1500);
 
-    /* Dropdown menus for keyboard / touch / click */
-    const dropdownItems = document.querySelectorAll(".has-dropdown");
+    // 5. POST A NOTICE
+    const noticeForm = document.getElementById('noticeForm');
+    const noticeFeedback = document.getElementById('noticeFeedback');
 
-    function closeAllDropdowns(exceptItem) {
-        dropdownItems.forEach(function (item) {
-            if (item !== exceptItem) {
-                item.classList.remove("open");
-                const btn = item.querySelector(".nav-trigger");
-                if (btn) btn.setAttribute("aria-expanded", "false");
+    if (noticeForm) {
+        noticeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            noticeForm.reset();
+            if (noticeFeedback) {
+                noticeFeedback.textContent = 'Submitted!';
+                setTimeout(() => {
+                    noticeFeedback.textContent = '';
+                }, 3000);
             }
         });
     }
 
-    dropdownItems.forEach(function (item) {
-        const trigger = item.querySelector(".nav-trigger");
-        if (!trigger) return;
 
-        trigger.addEventListener("click", function (event) {
-            event.stopPropagation();
-            const isOpen = item.classList.contains("open");
-            closeAllDropdowns(item);
-            item.classList.toggle("open", !isOpen);
-            trigger.setAttribute("aria-expanded", String(!isOpen));
-        });
+    // 6. PER-RUN LOGIN / REGISTER
+    localStorage.removeItem('svhsRegisteredUsers');
+    localStorage.removeItem('svhsUser');
 
-        item.querySelectorAll(".dropdown-menu a").forEach(function (link) {
-            link.addEventListener("click", function () {
-                closeAllDropdowns(null);
-            });
-        });
-    });
+    const authBtn = document.getElementById('authBtn');
+    const authModal = document.getElementById('authModal');
+    const backToHomeBtn = document.getElementById('backToHomeBtn');
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const authModalTitle = document.getElementById('authModalTitle');
+    const authFeedback = document.getElementById('authFeedback');
+    const photoModal = document.getElementById('photoModal');
 
-    document.addEventListener("click", function (event) {
-        if (!event.target.closest(".has-dropdown")) {
-            closeAllDropdowns(null);
+    let sessionUsers = [];
+    let activeSessionUser = null;
+
+    function updateAuthButtonLabel() {
+        if (!authBtn) return;
+        authBtn.textContent = activeSessionUser && activeSessionUser.name
+            ? `👤 ${activeSessionUser.name}`
+            : '👤 Log In';
+    }
+    updateAuthButtonLabel();
+
+    function switchAuthTab(mode) {
+        const isLogin = mode === 'login';
+        tabLogin.classList.toggle('active', isLogin);
+        tabRegister.classList.toggle('active', !isLogin);
+        tabLogin.setAttribute('aria-selected', isLogin ? 'true' : 'false');
+        tabRegister.setAttribute('aria-selected', !isLogin ? 'true' : 'false');
+
+        loginForm.hidden = !isLogin;
+        registerForm.hidden = isLogin;
+        authModalTitle.textContent = isLogin
+            ? 'Log In to SVHS-LA Portal'
+            : 'Register an SVHS-LA Account';
+        authFeedback.textContent = '';
+        authFeedback.classList.remove('error');
+    }
+
+    function openAuthModal() {
+        switchAuthTab(sessionUsers.length ? 'login' : 'register');
+        authModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeAuthModal() {
+        authModal.hidden = true;
+        if (!photoModal || photoModal.hidden) {
+            document.body.style.overflow = '';
         }
-    });
-
-    /* Background blur state */
-    function updateBackgroundBlur() {
-        if (!pageContent) return;
-        const isAnyOpen =
-            (loginModal && loginModal.classList.contains("open")) ||
-            (registerModal && registerModal.classList.contains("open"));
-
-        pageContent.classList.toggle("blurred", Boolean(isAnyOpen));
-        document.body.style.overflow = isAnyOpen ? "hidden" : "";
     }
 
-    function openModal(modal) {
-        if (!modal) return;
-        modal.classList.add("open");
-        updateBackgroundBlur();
-    }
-
-    function closeModal(modal) {
-        if (!modal) return;
-        modal.classList.remove("open");
-        updateBackgroundBlur();
-    }
-
-    function switchModal(fromModal, toModal) {
-        closeModal(fromModal);
-        openModal(toModal);
-    }
-
-    function backToHome(modal) {
-        closeModal(modal);
-        window.location.hash = "home";
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
+    if (authBtn) authBtn.addEventListener('click', openAuthModal);
+    if (backToHomeBtn) {
+        backToHomeBtn.addEventListener('click', () => {
+            closeAuthModal();
+            selectNavigatorView('all');
         });
     }
 
-    if (openLoginBtn) {
-        openLoginBtn.addEventListener("click", function () {
-            openModal(loginModal);
-        });
-    }
+    if (tabLogin) tabLogin.addEventListener('click', () => switchAuthTab('login'));
+    if (tabRegister) tabRegister.addEventListener('click', () => switchAuthTab('register'));
 
-    if (openRegisterBtn) {
-        openRegisterBtn.addEventListener("click", function () {
-            openModal(registerModal);
-        });
-    }
-
-    if (switchToRegisterBtn) {
-        switchToRegisterBtn.addEventListener("click", function () {
-            switchModal(loginModal, registerModal);
-        });
-    }
-
-    if (switchToLoginBtn) {
-        switchToLoginBtn.addEventListener("click", function () {
-            switchModal(registerModal, loginModal);
-        });
-    }
-
-    document.querySelectorAll("[data-close-modal]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-            const targetId = btn.getAttribute("data-close-modal");
-            closeModal(document.getElementById(targetId));
-        });
-    });
-
-    document.querySelectorAll("[data-home-modal]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-            const targetId = btn.getAttribute("data-home-modal");
-            backToHome(document.getElementById(targetId));
-        });
-    });
-
-    [loginModal, registerModal].forEach(function (modal) {
-        if (!modal) return;
-        modal.addEventListener("click", function (event) {
-            if (event.target === modal) {
-                closeModal(modal);
-            }
-        });
-    });
-
-    document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-            closeAllDropdowns(null);
-            closeModal(loginModal);
-            closeModal(registerModal);
-        }
-    });
-
-    /* Login & Register form handling */
-    const loginForm = document.getElementById("loginForm");
-    if (loginForm) {
-        loginForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-            const username = document.getElementById("loginUsername").value.trim();
-            alert("Welcome, " + username + "! Login is currently a demo.");
-            this.reset();
-            closeModal(loginModal);
-        });
-    }
-
-    const registerForm = document.getElementById("registerForm");
     if (registerForm) {
-        registerForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-            const password = document.getElementById("registerPassword").value;
-            const confirmPassword = document.getElementById("confirmPassword").value;
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fullName = document.getElementById('regName').value.trim();
+            const role = document.getElementById('regRole').value;
+            const email = document.getElementById('regEmail').value.trim().toLowerCase();
+            const password = document.getElementById('regPassword').value;
 
-            if (password !== confirmPassword) {
-                alert("Passwords do not match. Please try again.");
+            const exists = sessionUsers.some(u => u.email === email);
+            if (exists) {
+                authFeedback.classList.add('error');
+                authFeedback.textContent = 'This email is already registered in this session. Please log in instead.';
                 return;
             }
 
-            alert("Registration successful! This is currently a demo.");
-            this.reset();
-            closeModal(registerModal);
+            sessionUsers.push({ name: fullName, role, email, password });
+
+            registerForm.reset();
+            switchAuthTab('login');
+            document.getElementById('loginEmail').value = email;
+            authFeedback.classList.remove('error');
+            authFeedback.textContent = `Registration complete for ${fullName}! You can now log in.`;
         });
     }
 
-    /* Dynamic notice creation */
-    const noticeForm = document.getElementById("noticeForm");
-    const noticesSection = document.getElementById("notices");
+    if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
 
-    if (noticeForm && noticesSection) {
-        noticeForm.addEventListener("submit", function (event) {
-            event.preventDefault();
+            const matchedUser = sessionUsers.find(u => u.email === email);
 
-            const title = document.getElementById("noticeTitle").value.trim();
-            const category = document.getElementById("noticeCategory").value;
-            const description = document.getElementById("noticeDescription").value.trim();
+            if (!matchedUser) {
+                authFeedback.classList.add('error');
+                authFeedback.textContent = 'Account not found. Please register first before logging in.';
+                return;
+            }
 
-            if (!title || !description) return;
+            if (matchedUser.password !== password) {
+                authFeedback.classList.add('error');
+                authFeedback.textContent = 'Incorrect password. Please try again.';
+                return;
+            }
 
-            const article = document.createElement("article");
-            article.className = "notice";
-
-            const heading = document.createElement("h3");
-            heading.textContent = title;
-
-            const para = document.createElement("p");
-            para.textContent = description;
-
-            const badge = document.createElement("span");
-            badge.className = "notice-badge";
-            badge.textContent = category;
-
-            article.append(heading, para, badge);
-            noticesSection.append(article);
-
-            alert(
-                "Notice Submitted!\n\n" +
-                "Title: " + title + "\n" +
-                "Category: " + category + "\n" +
-                "Description: " + description
-            );
-
-            this.reset();
+            activeSessionUser = { name: matchedUser.name, role: matchedUser.role, email: matchedUser.email };
+            updateAuthButtonLabel();
+            authFeedback.classList.remove('error');
+            authFeedback.textContent = `Welcome back, ${matchedUser.name}! You are now logged in for this session.`;
         });
     }
 
-    /* Dark / Light Mode toggle */
-    if (toggleBtn) {
-        toggleBtn.addEventListener("click", function () {
-            const isDark = document.body.classList.toggle("dark-mode");
-            toggleBtn.textContent = isDark ? "☀️" : "🌙";
+
+    // 7. SEARCH BAR
+    const portalSearch = document.getElementById('portalSearch');
+    const searchResults = document.getElementById('searchResults');
+
+    function escapeHtml(str) {
+        return str
+            .replace(/&/g, '&')
+            .replace(/</g, '<')
+            .replace(/>/g, '>')
+            .replace(/"/g, '"');
+    }
+
+    function runSearch(query) {
+        const q = query.trim().toLowerCase();
+        if (!q) {
+            searchResults.hidden = true;
+            searchResults.innerHTML = '';
+            return;
+        }
+
+        const searchableEls = Array.from(document.querySelectorAll('.searchable-item'));
+        const matches = searchableEls.filter(el => el.textContent.toLowerCase().includes(q));
+        searchResults.hidden = false;
+
+        if (!matches.length) {
+            searchResults.innerHTML = `<div class="search-empty">No results found for "<strong>${escapeHtml(query)}</strong>".</div>`;
+            return;
+        }
+
+        searchResults.innerHTML = matches.slice(0, 8).map((el) => {
+            const title = el.getAttribute('data-title') || el.querySelector('h3, strong, td')?.textContent?.trim() || 'Item';
+            const snippet = el.textContent.replace(/\s+/g, ' ').trim().slice(0, 95);
+            const parentSection = el.closest('section[id]');
+            const secId = parentSection ? parentSection.id : 'notices';
+            return `
+                <button type="button" class="search-result-item" data-sec="${secId}">
+                    <strong>${escapeHtml(title)}</strong>
+                    <span>${escapeHtml(snippet)}...</span>
+                </button>
+            `;
+        }).join('');
+
+        searchResults.querySelectorAll('.search-result-item').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const secId = btn.getAttribute('data-sec');
+                searchResults.hidden = true;
+                selectNavigatorView(secId);
+            });
         });
     }
+
+    if (portalSearch && searchResults) {
+        portalSearch.addEventListener('input', (e) => runSearch(e.target.value));
+        portalSearch.addEventListener('focus', (e) => {
+            if (e.target.value.trim()) runSearch(e.target.value);
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.search-box') && !e.target.closest('#searchResults')) {
+                searchResults.hidden = true;
+            }
+        });
+    }
+
+
+    // 8. POP-UP PHOTO VIEWER WITH PREV / NEXT
+    const galleryImages = Array.from(document.querySelectorAll('.gallery-container .popup-trigger'));
+    const modalImg = document.getElementById('modalImage');
+    const modalCaption = document.getElementById('modalCaption');
+    const closePhotoModalBtn = document.getElementById('closePhotoModal');
+    const prevPhotoBtn = document.querySelector('.modal-prev');
+    const nextPhotoBtn = document.querySelector('.modal-next');
+
+    let activePhotoIndex = 0;
+
+    function updateModalPhoto(index) {
+        if (!galleryImages.length) return;
+        activePhotoIndex = (index + galleryImages.length) % galleryImages.length;
+        const img = galleryImages[activePhotoIndex];
+        const title = img.getAttribute('alt') || 'Photo';
+        const desc = img.getAttribute('data-desc') || '';
+
+        modalImg.src = img.getAttribute('src');
+        modalImg.alt = title;
+        modalCaption.textContent = desc
+            ? `${title} — ${desc} (${activePhotoIndex + 1} / ${galleryImages.length})`
+            : `${title} (${activePhotoIndex + 1} / ${galleryImages.length})`;
+    }
+
+    function openPhotoModal(index) {
+        updateModalPhoto(index);
+        photoModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closePhotoModal() {
+        photoModal.hidden = true;
+        if (!authModal || authModal.hidden) {
+            document.body.style.overflow = '';
+        }
+    }
+
+    galleryImages.forEach((img, idx) => {
+        img.addEventListener('click', () => openPhotoModal(idx));
+    });
+
+    if (closePhotoModalBtn) closePhotoModalBtn.addEventListener('click', closePhotoModal);
+    document.querySelectorAll('[data-close-photo]').forEach(el => {
+        el.addEventListener('click', closePhotoModal);
+    });
+
+    if (prevPhotoBtn) {
+        prevPhotoBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            updateModalPhoto(activePhotoIndex - 1);
+        });
+    }
+
+    if (nextPhotoBtn) {
+        nextPhotoBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            updateModalPhoto(activePhotoIndex + 1);
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closePhotoModal();
+        }
+        if (photoModal && !photoModal.hidden) {
+            if (e.key === 'ArrowLeft') updateModalPhoto(activePhotoIndex - 1);
+            if (e.key === 'ArrowRight') updateModalPhoto(activePhotoIndex + 1);
+        }
+    });
 });
