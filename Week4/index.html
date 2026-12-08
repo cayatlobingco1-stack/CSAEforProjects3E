@@ -5,32 +5,29 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Santol Vocational High School - Liguay Annex</title>
+    <title>Campus Notices — Santol Vocational High School - Liguay Annex</title>
+
+    <script>
+        if (!sessionStorage.getItem('svhsActiveUser')) {
+            window.location.replace('splash.html');
+        }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Great+Vibes&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="week4.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-
-    <!-- SPLASH LOADING SCREEN -->
-    <div id="splashScreen" class="splash-screen" role="status" aria-live="polite">
-        <div class="splash-card">
-            <img src="svhs-la-logo.png" alt="SVHS-LA Logo" class="splash-logo">
-            <p class="splash-title">Santol Vocational High School - Liguay Annex</p>
-            <p class="splash-sub">Loading campus portal...</p>
-            <div class="splash-bar"><span class="splash-progress"></span></div>
-            <button type="button" id="skipSplashBtn" class="splash-skip">Continue</button>
-        </div>
-    </div>
-
+    <section class="notices-top-bar" id="noticesTopBar" aria-label="Session Status">
+        <h1>Campus Notices</h1>
+        <p><span id="welcome"></span> <button id="logout" type="button">Log out</button></p>
+    </section>
 
     <!-- TOP HEADER (Flexbox) -->
-    <header class="site-header">
+    <header class="site-header" id="siteHeader">
         <div class="header-inner">
             <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Hide or show sidebar" aria-expanded="true">
                 ☰
@@ -43,7 +40,7 @@
 
                 <div class="brand-text">
                     <span class="republic-text">REPUBLIC OF THE PHILIPPINES • DEPED</span>
-                    <h1>Santol Vocational High School - Liguay Annex</h1>
+                    <h2>Santol Vocational High School - Liguay Annex</h2>
                 </div>
             </div>
 
@@ -57,16 +54,15 @@
                     🌙 Dark Mode
                 </button>
 
-                <button type="button" id="authBtn" class="action-btn action-btn-accent">
-                    👤 Log In
-                </button>
+                <a href="login.html" id="headerAccountLink" class="action-btn action-btn-accent">
+                    👤 Account
+                </a>
             </div>
         </div>
 
         <!-- SEARCH RESULTS DROPDOWN -->
         <div id="searchResults" class="search-results" hidden></div>
     </header>
-
 
     <!-- EDGE-TO-EDGE LEFT SIDEBAR -->
     <aside class="left-sidebar" id="leftSidebar" aria-label="Sidebar Navigation">
@@ -125,12 +121,11 @@
         </nav>
     </aside>
 
-
-    <!-- PAGE AREAS (Grid) -->
+    <!-- PAGE AREAS -->
     <div class="page-wrapper" id="pageWrapper">
 
-        <!-- WELCOME TEXT ONLY -->
-        <div class="welcome-text-block">
+        <!-- WELCOME TEXT (HOME ONLY) -->
+        <div class="welcome-text-block" id="homeHeroBlock">
             <p class="hero-welcome">Welcome to</p>
 
             <h2 class="hero-school-name">
@@ -141,80 +136,8 @@
             <p class="hero-tagline">where we strengthen values through leadership and action!</p>
         </div>
 
-
-        <!-- SECTIONS AREA (Grid) -->
+        <!-- SECTIONS AREA -->
         <main class="content-area" id="allSectionsContainer">
-
-            <!-- ABOUT US SECTION -->
-            <section id="about-us" class="content-panel searchable-item" data-title="About Us">
-                <div class="panel-header">
-                    <h2>About Us</h2>
-                </div>
-
-                <div class="info-grid">
-                    <article class="info-card searchable-item" data-title="Who We Are">
-                        <h3>Who We Are</h3>
-                        <p>
-                            Situated in the upland community of Sitio Liguay, Puguil, Santol, La Union, our school is a dedicated learning sanctuary for youth across surrounding mountain barangays and sitios. Surrounded by majestic peaks, we hone our learners' academic, vocational, and leadership skills—helping them unlock their full potential.
-                            Driven by the perseverance of students who hike over an hour daily to attend classes, we remain committed to strengthening values through leadership and action.
-                        </p>
-                    </article>
-
-                    <article class="info-card searchable-item" data-title="Mission & Vision">
-                        <h3>Mission & Vision</h3>
-                        <p>
-                            We nurture learners in a safe, supportive, and values-driven environment so they grow into
-                            capable, responsible, and service-oriented leaders.
-                        </p>
-                    </article>
-
-                    <article class="info-card searchable-item" data-title="Leadership & Action">
-                        <h3>Leadership & Action</h3>
-                        <p>
-                            Guided by our motto of strengthening values through leadership and action, our school community
-                            actively supports reading initiatives, student programs, and digital learning.
-                        </p>
-                    </article>
-                </div>
-            </section>
-
-
-            <!-- PROGRAMS SECTION (GRADE 7 TO K-12) -->
-            <section id="programs" class="content-panel searchable-item" data-title="Programs Offered ">
-                <div class="panel-header">
-                    <h2>Programs Offered</h2>
-                </div>
-
-                <div class="programs-grid">
-                    <article class="program-card searchable-item" data-title="Junior High School (Grades 7 – 10)">
-                        <span class="program-badge">Grades 7 – 10 • JHS</span>
-                        <h3>Junior High School (JHS)</h3>
-                        <p>
-                            A four-year DepEd secondary program building strong foundations in core academic subjects,
-                            exploratory Technology and Livelihood Education (TLE), values formation, and student leadership
-                            for Grade 7 to Grade 10 learners.
-                        </p>
-                        <ul class="program-list">
-                            <li><strong>Grade 7 & 8:</strong> Core Academic Subjects & Exploratory TLE</li>
-                            <li><strong>Grade 9 & 10:</strong> Specialized TLE Skills, NCAE Preparation & Career Guidance</li>
-                        </ul>
-                    </article>
-
-                    <article class="program-card program-featured searchable-item" data-title="Senior High School (Grades 11 – 12 / K-12)">
-                        <span class="program-badge">Grades 11 – 12 • K–12</span>
-                        <h3>Senior High School (SHS) – Academic & TVL</h3>
-                        <p>
-                            Completes the K–12 basic education curriculum for Grade 11 and Grade 12 learners, equipping
-                            graduates for higher education, entrepreneurship, or employment through specialized tracks:
-                        </p>
-                        <ul class="program-list">
-                            <li><strong>GAS</strong> – General Academic Strand</li>
-                            <li><strong>HUMSS</strong> – Humanities and Social Sciences</li>
-                        </ul>
-                    </article>
-                </div>
-            </section>
-
 
             <!-- NOTICES SECTION -->
             <section id="notices" class="content-panel searchable-item" data-title="Latest Notices">
@@ -254,6 +177,74 @@
                 </div>
             </section>
 
+            <!-- ABOUT US SECTION -->
+            <section id="about-us" class="content-panel searchable-item" data-title="About Us">
+                <div class="panel-header">
+                    <h2>About Us</h2>
+                </div>
+
+                <div class="info-grid">
+                    <article class="info-card searchable-item" data-title="Who We Are">
+                        <h3>Who We Are</h3>
+                        <p>
+                            Situated in the upland community of Sitio Liguay, Puguil, Santol, La Union, our school is a dedicated learning sanctuary for youth across surrounding mountain barangays and sitios. Surrounded by majestic peaks, we hone our learners' academic, vocational, and leadership skills—helping them unlock their full potential.
+                            Driven by the perseverance of students who hike over an hour daily to attend classes, we remain committed to strengthening values through leadership and action.
+                        </p>
+                    </article>
+
+                    <article class="info-card searchable-item" data-title="Mission & Vision">
+                        <h3>Mission & Vision</h3>
+                        <p>
+                            We nurture learners in a safe, supportive, and values-driven environment so they grow into
+                            capable, responsible, and service-oriented leaders.
+                        </p>
+                    </article>
+
+                    <article class="info-card searchable-item" data-title="Leadership & Action">
+                        <h3>Leadership & Action</h3>
+                        <p>
+                            Guided by our motto of strengthening values through leadership and action, our school community
+                            actively supports reading initiatives, student programs, and digital learning.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- PROGRAMS SECTION (GRADE 7 TO K-12) -->
+            <section id="programs" class="content-panel searchable-item" data-title="Programs Offered">
+                <div class="panel-header">
+                    <h2>Programs Offered</h2>
+                </div>
+
+                <div class="programs-grid">
+                    <article class="program-card searchable-item" data-title="Junior High School (Grades 7 – 10)">
+                        <span class="program-badge">Grades 7 – 10 • JHS</span>
+                        <h3>Junior High School (JHS)</h3>
+                        <p>
+                            A four-year DepEd secondary program building strong foundations in core academic subjects,
+                            exploratory Technology and Livelihood Education (TLE), values formation, and student leadership
+                            for Grade 7 to Grade 10 learners.
+                        </p>
+                        <ul class="program-list">
+                            <li><strong>Grade 7 & 8:</strong> Core Academic Subjects & Exploratory TLE</li>
+                            <li><strong>Grade 9 & 10:</strong> Specialized TLE Skills, NCAE Preparation & Career Guidance</li>
+                        </ul>
+                    </article>
+
+                    <article class="program-card program-featured searchable-item" data-title="Senior High School (Grades 11 – 12 / K-12)">
+                        <span class="program-badge">Grades 11 – 12 • K–12</span>
+                        <h3>Senior High School (SHS) – Academic & TVL</h3>
+                        <p>
+                            Completes the K–12 basic education curriculum for Grade 11 and Grade 12 learners, equipping
+                            graduates for higher education, entrepreneurship, or employment through specialized tracks:
+                        </p>
+                        <ul class="program-list">
+                            <li><strong>GAS</strong> – General Academic Strand</li>
+                            <li><strong>HUMSS</strong> – Humanities and Social Sciences</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
 
             <!-- CAMPUS GALLERY -->
             <section id="gallery" class="content-panel searchable-item" data-title="Campus Gallery">
@@ -300,7 +291,6 @@
                 </div>
             </section>
 
-
             <!-- DEADLINES SECTION -->
             <section id="deadlines" class="content-panel searchable-item" data-title="Upcoming Deadlines">
                 <div class="panel-header">
@@ -328,7 +318,6 @@
                 </table>
             </section>
 
-
             <!-- ADDITIONAL INFO: SCHOOL INFO & CONTACT -->
             <section id="about" class="content-panel searchable-item" data-title="School Info & Contact">
                 <div class="panel-header">
@@ -352,7 +341,6 @@
                     </article>
                 </div>
             </section>
-
 
             <!-- COMPACT POST NOTICE SECTION -->
             <section id="submit" class="content-panel compact-panel searchable-item" data-title="Post a Notice">
@@ -387,73 +375,12 @@
 
         </main>
 
-
-        <!-- FOOTER -->
-        <footer>
+        <!-- FOOTER (CONSISTENT ACROSS ALL NAVIGATOR VIEWS) -->
+        <footer id="siteFooter">
             <p>Santol Vocational High School - Liguay Annex</p>
         </footer>
 
     </div>
-
-
-    <!-- POP-UP LOG IN / REGISTER MODAL -->
-    <div id="authModal" class="pop-modal auth-blur-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" hidden>
-        <div class="pop-modal-backdrop auth-backdrop"></div>
-        <div class="pop-modal-card pop-modal-auth">
-            <div class="auth-tabs" role="tablist">
-                <button type="button" id="tabLogin" class="auth-tab active" role="tab" aria-selected="true">Log In</button>
-                <button type="button" id="tabRegister" class="auth-tab" role="tab" aria-selected="false">Register</button>
-            </div>
-
-            <h2 id="authModalTitle" class="modal-heading">Log In to SVHS-LA Portal</h2>
-            <p class="auth-note">Session does not save after reload — new users start fresh each run.</p>
-
-            <!-- LOGIN FORM -->
-            <form id="loginForm" class="auth-form">
-                <p>
-                    <label for="loginEmail">Registered Email</label>
-                    <input type="email" id="loginEmail" name="loginEmail" required placeholder="name@example.com">
-                </p>
-                <p>
-                    <label for="loginPassword">Password</label>
-                    <input type="password" id="loginPassword" name="loginPassword" required placeholder="••••••••">
-                </p>
-                <button type="submit" class="auth-submit-btn">Log In</button>
-            </form>
-
-            <!-- REGISTER FORM -->
-            <form id="registerForm" class="auth-form" hidden>
-                <p>
-                    <label for="regName">Full Name</label>
-                    <input type="text" id="regName" name="regName" required placeholder="Juan Dela Cruz">
-                </p>
-                <p>
-                    <label for="regRole">Role</label>
-                    <select id="regRole" name="regRole">
-                        <option value="Student">Student</option>
-                        <option value="Teacher / Staff">Teacher / Staff</option>
-                        <option value="Parent / Guardian">Parent / Guardian</option>
-                    </select>
-                </p>
-                <p>
-                    <label for="regEmail">Email Address</label>
-                    <input type="email" id="regEmail" name="regEmail" required placeholder="juan@example.com">
-                </p>
-                <p>
-                    <label for="regPassword">Create Password</label>
-                    <input type="password" id="regPassword" name="regPassword" required minlength="6" placeholder="At least 6 characters">
-                </p>
-                <button type="submit" class="auth-submit-btn">Register Account</button>
-            </form>
-
-            <p id="authFeedback" class="auth-feedback" aria-live="polite"></p>
-
-            <button type="button" id="backToHomeBtn" class="back-home-btn">
-                ← Back to Home
-            </button>
-        </div>
-    </div>
-
 
     <!-- POP-UP PHOTO LIGHTBOX MODAL -->
     <div id="photoModal" class="pop-modal" role="dialog" aria-modal="true" aria-label="Photo Viewer" hidden>
@@ -470,6 +397,7 @@
         </div>
     </div>
 
+    <script src="app.js" defer></script>
 </body>
 
 </html>

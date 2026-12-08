@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome — SVHS-LA Campus Notices</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page-body">
+    <div class="auth-bg-layer" aria-hidden="true"></div>
+    <div id="authBlurOverlay" class="auth-blur-overlay" aria-hidden="true"></div>
+
+    <main class="auth-card" aria-live="polite">
+        <img src="svhs-la-logo.png" alt="SVHS-LA Logo" class="auth-logo">
+        <p class="auth-eyebrow">Santol Vocational High School - Liguay Annex</p>
+        <h1 class="auth-title">Campus Notices</h1>
+        <p id="splashStatus" class="auth-subtitle">Preparing your portal...</p>
+
+        <div id="splashLoader" class="splash-loader" role="status" aria-label="Loading">
+            <div class="spinner"></div>
+            <div class="loading-bar">
+                <div class="loading-bar-fill"></div>
+            </div>
+        </div>
+
+        <div id="splashChoices" class="splash-actions" hidden>
+            <a href="login.html" class="btn btn-primary">Log In</a>
+            <a href="register.html" class="btn btn-secondary">Register</a>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('svhsTheme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+
+            const statusEl = document.getElementById('splashStatus');
+            const loaderEl = document.getElementById('splashLoader');
+            const choicesEl = document.getElementById('splashChoices');
+            const blurOverlay = document.getElementById('authBlurOverlay');
+
+            setTimeout(() => {
+                loaderEl.hidden = true;
+                statusEl.textContent = 'Choose how you want to continue:';
+                choicesEl.hidden = false;
+                blurOverlay.classList.add('is-blurred');
+            }, 2200);
+        });
+    </script>
+</body>
+</html>
