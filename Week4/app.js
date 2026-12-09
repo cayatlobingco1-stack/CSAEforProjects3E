@@ -27,7 +27,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
-    const roleLabel = activeUser.role ? ` (${activeUser.role})` : '';
     if (welcomeEl) {
         welcomeEl.textContent = `Welcome, ${activeUser.name}!`;
     }
@@ -103,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 4. HIDE / SHOW SIDEBAR
+    // 4. HIDE / SHOW SIDEBAR (ALWAYS STARTS HIDDEN UPON LOGIN ON ALL SCREENS)
     const sidebarToggle = document.getElementById('sidebarToggle');
     const pageWrapper = document.getElementById('pageWrapper');
 
@@ -114,12 +113,17 @@ document.addEventListener('DOMContentLoaded', () => {
         sidebarToggle.setAttribute('aria-expanded', hidden ? 'false' : 'true');
     }
 
+    // Always start closed when page loads; click ☰ to open
+    setSidebarHidden(true);
+
     if (sidebarToggle) {
         sidebarToggle.addEventListener('click', () => {
             const isHidden = !sidebar.classList.contains('hidden');
             setSidebarHidden(isHidden);
         });
     }
+
+    const mobileQuery = window.matchMedia('(max-width: 63.99rem)');
 
     // 5. NAVIGATOR SOLO SECTION VIEW (HERO ONLY ON HOME, FOOTER ALWAYS IDENTICAL)
     const navItems = document.querySelectorAll('.nav-item');
@@ -128,6 +132,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function selectNavigatorView(target) {
         const isHome = target === 'all';
+
+        if (mobileQuery.matches) {
+            setSidebarHidden(true);
+        }
 
         navItems.forEach((nav) => {
             nav.classList.toggle('active', nav.getAttribute('data-target') === target);

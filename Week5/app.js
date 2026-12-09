@@ -27,7 +27,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
-    const roleLabel = activeUser.role ? ` (${activeUser.role})` : '';
     if (welcomeEl) {
         welcomeEl.textContent = `Welcome, ${activeUser.name}!`;
     }
@@ -90,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
         htmlEl.setAttribute('data-theme', theme);
         localStorage.setItem('svhsTheme', theme);
         if (themeToggle) {
-            themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙 ';
+            themeToggle.textContent = theme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
         }
     }
 
@@ -167,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const searchResults = document.getElementById('searchResults');
 
     function escapeHtml(str) {
-        return str
+        return String(str)
             .replace(/&/g, '&')
             .replace(/</g, '<')
             .replace(/>/g, '>')
@@ -197,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const parentSection = el.closest('section[id]');
             const secId = parentSection ? parentSection.id : 'notices';
             return `
-                <button type="button" class="search-result-item" data-sec="${secId}">
+                <button type="button" class="search-result-item" data-sec="${escapeHtml(secId)}">
                     <strong>${escapeHtml(title)}</strong>
                     <span>${escapeHtml(snippet)}...</span>
                 </button>
@@ -294,4 +293,77 @@ document.addEventListener('DOMContentLoaded', () => {
             if (e.key === 'ArrowRight') updateModalPhoto(activePhotoIndex + 1);
         }
     });
+
+    // 8. FETCH POSTS FROM PUBLIC API WITH LOADING, ERROR & SEARCH
+    const statusEl = document.querySelector('#status');
+    const postsEl = document.querySelector('#posts');
+    const postSearchEl = document.querySelector('#postSearch');
+    const retryPostsBtn = document.querySelector('#retryPostsBtn');
+    const API_URL = 'https://jsonplaceholder.typicode.com/posts';
+    let allPosts = [];
+
+    function renderPosts(posts) {
+        if (!postsEl) return;
+        postsEl.innerHTML = '';
+
+        if (!posts.length) {
+            postsEl.innerHTML = '<p class="api-empty">No matching posts found.</p>';
+            return;
+        }
+
+        posts.slice(0, 10).forEach((p) => {
+            const card = document.createElement('article');
+            card.className = 'notice api-post-card searchable-item';
+            card.setAttribute('data-title', p.title);
+
+            const heading = document.createElement('h3');
+            heading.textContent = p.title;
+
+            const paragraph = document.createElement('p');
+            paragraph.textContent = p.body;
+
+            card.appendChild(heading);
+            card.appendChild(paragraph);
+            postsEl.appendChild(card);
+        });
+    }
+
+    async function loadPosts() {
+        if (!statusEl || !postsEl) return;
+        statusEl.textContent = 'Loading...';
+        statusEl.className = 'api-status is-loading';
+        if (retryPostsBtn) retryPostsBtn.hidden = true;
+        postsEl.innerHTML = '';
+
+        try {
+            const res = await fetch(API_URL);
+            if (!res.ok) {
+                throw new Error(`Server answered ${res.status}`);
+            }
+            allPosts = await res.json();
+            console.log(allPosts.length);
+            statusEl.textContent = '';
+            statusEl.className = 'api-status';
+            renderPosts(allPosts);
+        } catch (err) {
+            console.error(err);
+            statusEl.textContent = 'Sorry, the posts could not be loaded. Please try again.';
+            statusEl.className = 'api-status is-error';
+            if (retryPostsBtn) retryPostsBtn.hidden = false;
+        }
+    }
+
+    if (retryPostsBtn) {
+        retryPostsBtn.addEventListener('click', loadPosts);
+    }
+
+    if (postSearchEl) {
+        postSearchEl.addEventListener('input', (e) => {
+            const q = e.target.value.trim().toLowerCase();
+            const filtered = allPosts.filter((p) => p.title.toLowerCase().includes(q));
+            renderPosts(filtered);
+        });
+    }
+
+    loadPosts();
 });

@@ -1,0 +1,16 @@
+{
+  "name": "notices-cli",
+  "version": "1.0.0",
+  "description": "CLI and plain HTTP server for campus notices",
+  "main": "cli.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

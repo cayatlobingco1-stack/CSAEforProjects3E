@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Great+Vibes&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=3">
 </head>
 
 <body>
@@ -29,7 +29,7 @@
     <!-- TOP HEADER (Flexbox) -->
     <header class="site-header" id="siteHeader">
         <div class="header-inner">
-            <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Hide or show sidebar" aria-expanded="true">
+            <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Hide or show sidebar" aria-expanded="false">
                 ☰
             </button>
 
@@ -64,8 +64,8 @@
         <div id="searchResults" class="search-results" hidden></div>
     </header>
 
-    <!-- EDGE-TO-EDGE LEFT SIDEBAR -->
-    <aside class="left-sidebar" id="leftSidebar" aria-label="Sidebar Navigation">
+    <!-- EDGE-TO-EDGE LEFT SIDEBAR (STARTS HIDDEN) -->
+    <aside class="left-sidebar hidden" id="leftSidebar" aria-label="Sidebar Navigation">
         <nav aria-label="Main">
             <p class="sidebar-label">Menu</p>
             <ul class="nav-list">
@@ -121,19 +121,21 @@
         </nav>
     </aside>
 
-    <!-- PAGE AREAS -->
-    <div class="page-wrapper" id="pageWrapper">
+    <!-- PAGE AREAS (STARTS FULL WIDTH WITH SIDEBAR HIDDEN) -->
+    <div class="page-wrapper sidebar-hidden" id="pageWrapper">
 
-        <!-- WELCOME TEXT (HOME ONLY) -->
+        <!-- WELCOME TEXT (HOME ONLY - FLOATING POP-OUT CARD) -->
         <div class="welcome-text-block" id="homeHeroBlock">
-            <p class="hero-welcome">Welcome to</p>
+            <div class="hero-floating-card">
+                <p class="hero-welcome">Welcome to</p>
 
-            <h2 class="hero-school-name">
-                SANTOL VOCATIONAL HIGH SCHOOL
-                <span>LIGUAY ANNEX</span>
-            </h2>
+                <h2 class="hero-school-name">
+                    SANTOL VOCATIONAL HIGH SCHOOL
+                    <span>LIGUAY ANNEX</span>
+                </h2>
 
-            <p class="hero-tagline">where we strengthen values through leadership and action!</p>
+                <p class="hero-tagline">where we strengthen values through leadership and action!</p>
+            </div>
         </div>
 
         <!-- SECTIONS AREA -->
