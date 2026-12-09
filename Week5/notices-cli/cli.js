@@ -1,46 +1,24 @@
 const fs = require("fs");
-const path = require("path");
-
-const FILE_PATH = path.join(__dirname, "notices.json");
 
 function readNotices() {
-  if (!fs.existsSync(FILE_PATH)) {
-    fs.writeFileSync(FILE_PATH, "[]\n", "utf8");
-    return [];
-  }
-
-  const raw = fs.readFileSync(FILE_PATH, "utf8").trim();
-  if (!raw) return [];
-
-  try {
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (err) {
-    console.error("Error reading notices.json:", err.message);
-    return [];
-  }
+  return JSON.parse(fs.readFileSync("notices.json", "utf8"));
 }
 
 function writeNotices(notices) {
-  fs.writeFileSync(FILE_PATH, JSON.stringify(notices, null, 2) + "\n", "utf8");
+  fs.writeFileSync("notices.json", JSON.stringify(notices, null, 2));
 }
 
 const [command, title, message] = process.argv.slice(2);
 
 if (command === "list") {
-  const notices = readNotices();
-  if (!notices.length) {
-    console.log("No notices found.");
-  } else {
-    notices.forEach((n) => console.log(`${n.id}. ${n.title}: ${n.message}`));
-  }
+  readNotices().forEach((n) => console.log(`${n.id}. ${n.title}: ${n.message}`));
 } else if (command === "add") {
   if (!title || !message) {
     console.log('Usage: node cli.js add "Title" "Message"');
   } else {
     const notices = readNotices();
-    const nextId = notices.length ? Math.max(...notices.map((n) => Number(n.id) || 0)) + 1 : 1;
-    notices.push({ id: nextId, title: title.trim(), message: message.trim() });
+    const nextId = notices.length ? notices[notices.length - 1].id + 1 : 1;
+    notices.push({ id: nextId, title, message });
     writeNotices(notices);
     console.log(`Added notice ${nextId}.`);
   }

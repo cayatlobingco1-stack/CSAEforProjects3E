@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Community Posts — SVHS-LA Campus Notices</title>
+
+    <script>
+        // Same login guard as index.html
+        if (!sessionStorage.getItem('svhsActiveUser')) {
+            window.location.replace('splash.html');
+        }
+        // Apply the saved theme right away so the page does not flash
+        document.documentElement.setAttribute('data-theme', localStorage.getItem('svhsTheme') || 'light');
+    </script>
+
+    <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body class="posts-page">
+    <header class="posts-bar">
+        <a href="index.html">← Back to Campus Notices</a>
+        <button type="button" id="themeToggle" aria-label="Switch light or dark mode">🌙</button>
+    </header>
+
+    <main class="posts-main">
+        <h1>Community Posts</h1>
+        <p class="posts-intro">Sample posts fetched live from JSONPlaceholder (<code>/posts</code>).</p>
+
+        <!-- Loading / error / empty messages appear here -->
+        <div id="postsStatus" class="posts-status" role="status" aria-live="polite" hidden></div>
+
+        <!-- Post cards appear here -->
+        <section id="postsGrid" class="posts-grid" aria-label="Posts"></section>
+
+        <div id="postsMoreWrap" class="posts-more-wrap" hidden>
+            <button type="button" id="postsMore" class="posts-more">Show more posts</button>
+        </div>
+    </main>
+
+    <script src="posts.js" defer></script>
+</body>
+</html>

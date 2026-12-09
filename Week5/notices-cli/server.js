@@ -1,12 +1,10 @@
 const http = require("http");
 
-const PORT = 3001;
-
 const server = http.createServer((req, res) => {
-  res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
-  res.end("Campus Notices HTTP server is running!\n");
+  res.writeHead(200, { "Content-Type": "text/plain" });
+  res.end("SVHS-LA Campus Notices Server is running!");
 });
 
-server.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
+server.listen(3001, () => {
+  console.log("Server running at http://localhost:3001");
 });

@@ -950,7 +950,7 @@ html[data-theme="dark"] .site-header h2 {
     gap: 0.6rem;
 }
 
-.program-featured {
+html[data-theme="dark"] .program-featured {
     background-color: var(--brand-dark);
     border-color: var(--brand-dark);
     color: #ffffff;
@@ -971,7 +971,7 @@ html[data-theme="dark"] .program-badge {
     color: var(--yellow-bright);
 }
 
-.program-featured .program-badge {
+html[data-theme="dark"] .program-featured .program-badge {
     background-color: var(--yellow);
     color: #1c2e19;
 }
@@ -989,7 +989,7 @@ html[data-theme="dark"] .program-badge {
     overflow-wrap: anywhere;
 }
 
-.program-featured p {
+html[data-theme="dark"] .program-featured p {
     color: rgba(255, 255, 255, 0.85);
 }
 
@@ -1002,7 +1002,7 @@ html[data-theme="dark"] .program-badge {
     color: var(--text);
 }
 
-.program-featured .program-list {
+html[data-theme="dark"] .program-featured .program-list {
     color: #ffffff;
 }
 
@@ -1010,7 +1010,7 @@ html[data-theme="dark"] .program-badge {
     color: var(--accent-text);
 }
 
-.program-featured .program-list strong {
+html[data-theme="dark"] .program-featured .program-list strong {
     color: var(--yellow-bright);
 }
 
