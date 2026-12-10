@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Posts</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      background: #f5f7f2;
+      color: #1b2a19;
+    }
+    h1 { margin-bottom: 0.75rem; }
+    #search {
+      width: 100%;
+      max-width: 340px;
+      padding: 0.6rem 0.85rem;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5c0;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    #status {
+      font-weight: 600;
+      min-height: 1.4rem;
+      margin-bottom: 1rem;
+    }
+    #posts {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    article {
+      background: #ffffff;
+      border: 1px solid #d9e1ca;
+      border-left: 5px solid #e0a924;
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    article h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.05rem;
+      text-transform: capitalize;
+    }
+    article p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #4f5f4c;
+    }
+  </style>
+</head>
+<body>
+  <h1>Posts</h1>
+  <input id="search" placeholder="Search by title..." />
+  <p id="status"></p>
+  <div id="posts"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
