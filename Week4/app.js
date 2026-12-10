@@ -1,47 +1,90 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 0. KEEP SIDEBAR FLUSH AGAINST THE HEADER AT ALL TIMES
+    // 0. KEEP CSS HEADER HEIGHT IN SYNC (header wraps on small screens)
     const siteHeader = document.getElementById('siteHeader');
-    const sidebar = document.getElementById('leftSidebar');
-
-    function syncSidebarTop() {
-        if (!siteHeader || !sidebar) return;
-        const headerRect = siteHeader.getBoundingClientRect();
-        const topOffset = Math.max(0, headerRect.bottom);
-        sidebar.style.top = `${topOffset}px`;
+    function syncHeaderHeight() {
+        if (!siteHeader) return;
+        const h = Math.round(siteHeader.getBoundingClientRect().height);
+        if (h > 0 && h !== syncHeaderHeight.last) {
+            syncHeaderHeight.last = h;
+            document.documentElement.style.setProperty('--header-h', `${h}px`);
+        }
     }
+    syncHeaderHeight();
+    window.addEventListener('resize', syncHeaderHeight);
+    if (window.ResizeObserver && siteHeader) new ResizeObserver(syncHeaderHeight).observe(siteHeader);
 
-    syncSidebarTop();
-    window.addEventListener('scroll', syncSidebarTop, { passive: true });
-    window.addEventListener('resize', syncSidebarTop);
-
-    // 1. SESSION USER & LOG OUT (RETURNS TO SPLASH PAGE)
+    // 1. SESSION USER & LOG OUT
     const welcomeEl = document.getElementById('welcome');
     const logoutBtn = document.getElementById('logout');
-    const accountLink = document.getElementById('headerAccountLink');
 
-    const activeUserRaw = sessionStorage.getItem('svhsActiveUser');
-    const activeUser = activeUserRaw ? JSON.parse(activeUserRaw) : null;
+    let activeUser = null;
+    try {
+        activeUser = JSON.parse(sessionStorage.getItem('svhsActiveUser'));
+    } catch (err) {
+        activeUser = null;
+    }
 
     if (!activeUser || !activeUser.name) {
         window.location.replace('splash.html');
         return;
     }
 
-    if (welcomeEl) {
-        welcomeEl.textContent = `Welcome, ${activeUser.name}!`;
-    }
-    if (accountLink) {
-        accountLink.textContent = `👤 ${activeUser.name}`;
-    }
+    if (welcomeEl) welcomeEl.textContent = activeUser.name;
 
     if (logoutBtn) {
         logoutBtn.addEventListener('click', () => {
             sessionStorage.removeItem('svhsActiveUser');
+            sessionStorage.removeItem('svhsJustLoggedIn');
             window.location.replace('splash.html');
         });
     }
 
-    // 2. POST A NOTICE (TEMP ONLY IN DOM — NOT SAVED TO LOCALSTORAGE)
+    // 2. WELCOME TOAST — SHOWN ONLY ONCE, RIGHT AFTER A SUCCESSFUL LOGIN
+    function showWelcomeToast(name) {
+        const region = document.getElementById('toastRegion');
+        if (!region) return;
+
+        const toast = document.createElement('div');
+        toast.className = 'welcome-toast';
+
+        const icon = document.createElement('div');
+        icon.className = 'toast-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = '👋';
+
+        const body = document.createElement('div');
+        body.className = 'toast-body';
+        const strong = document.createElement('strong');
+        strong.textContent = `Welcome back, ${name}!`;
+        const sub = document.createElement('span');
+        sub.textContent = 'Here are the latest campus notices.';
+        body.append(strong, sub);
+
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'toast-close';
+        close.setAttribute('aria-label', 'Dismiss welcome message');
+        close.textContent = '×';
+
+        toast.append(icon, body, close);
+        region.appendChild(toast);
+
+        let timer;
+        const dismiss = () => {
+            clearTimeout(timer);
+            toast.classList.add('leaving');
+            toast.addEventListener('animationend', () => toast.remove(), { once: true });
+        };
+        close.addEventListener('click', dismiss);
+        timer = setTimeout(dismiss, 5000);
+    }
+
+    if (sessionStorage.getItem('svhsJustLoggedIn') === '1') {
+        sessionStorage.removeItem('svhsJustLoggedIn'); // refresh will NOT show it again
+        showWelcomeToast(activeUser.name);
+    }
+
+    // 3. POST A NOTICE (TEMPORARY — ONLY IN THE DOM)
     const noticeForm = document.getElementById('noticeForm');
     const noticeFeedback = document.getElementById('noticeFeedback');
     const noticesGrid = document.getElementById('noticesGrid');
@@ -49,39 +92,31 @@ document.addEventListener('DOMContentLoaded', () => {
     if (noticeForm && noticesGrid) {
         noticeForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const titleInput = document.getElementById('title');
-            const messageInput = document.getElementById('message');
-
-            const title = titleInput.value.trim();
-            const message = messageInput.value.trim();
+            const title = document.getElementById('title').value.trim();
+            const message = document.getElementById('message').value.trim();
             if (!title || !message) return;
 
             const article = document.createElement('article');
-            article.className = 'notice searchable-item';
+            article.className = 'notice searchable-item is-new';
             article.setAttribute('data-title', title);
 
             const heading = document.createElement('h3');
             heading.textContent = title;
-
             const paragraph = document.createElement('p');
             paragraph.textContent = message;
 
-            article.appendChild(heading);
-            article.appendChild(paragraph);
+            article.append(heading, paragraph);
             noticesGrid.prepend(article);
-
             noticeForm.reset();
 
             if (noticeFeedback) {
                 noticeFeedback.textContent = 'Notice posted.';
-                setTimeout(() => {
-                    noticeFeedback.textContent = '';
-                }, 3000);
+                setTimeout(() => { noticeFeedback.textContent = ''; }, 3000);
             }
         });
     }
 
-    // 3. LIGHT MODE & DARK MODE TOGGLE
+    // 4. LIGHT / DARK MODE
     const themeToggle = document.getElementById('themeToggle');
     const htmlEl = document.documentElement;
 
@@ -89,7 +124,8 @@ document.addEventListener('DOMContentLoaded', () => {
         htmlEl.setAttribute('data-theme', theme);
         localStorage.setItem('svhsTheme', theme);
         if (themeToggle) {
-            themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙 ';
+            themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+            themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
         }
     }
 
@@ -97,35 +133,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (themeToggle) {
         themeToggle.addEventListener('click', () => {
-            const current = htmlEl.getAttribute('data-theme');
-            applyTheme(current === 'dark' ? 'light' : 'dark');
+            applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
         });
     }
 
-    // 4. HIDE / SHOW SIDEBAR (ALWAYS STARTS HIDDEN UPON LOGIN ON ALL SCREENS)
+    // 5. SIDEBAR (STARTS HIDDEN)
+    const sidebar = document.getElementById('leftSidebar');
     const sidebarToggle = document.getElementById('sidebarToggle');
     const pageWrapper = document.getElementById('pageWrapper');
+    const scrim = document.getElementById('sidebarScrim');
+    const mobileQuery = window.matchMedia('(max-width: 63.99rem)');
 
     function setSidebarHidden(hidden) {
         if (!sidebar || !pageWrapper || !sidebarToggle) return;
         sidebar.classList.toggle('hidden', hidden);
         pageWrapper.classList.toggle('sidebar-hidden', hidden);
         sidebarToggle.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+        if (scrim) scrim.classList.toggle('show', !hidden && mobileQuery.matches);
     }
 
-    // Always start closed when page loads; click ☰ to open
     setSidebarHidden(true);
 
     if (sidebarToggle) {
         sidebarToggle.addEventListener('click', () => {
-            const isHidden = !sidebar.classList.contains('hidden');
-            setSidebarHidden(isHidden);
+            setSidebarHidden(!sidebar.classList.contains('hidden'));
         });
     }
+    if (scrim) scrim.addEventListener('click', () => setSidebarHidden(true));
 
-    const mobileQuery = window.matchMedia('(max-width: 63.99rem)');
-
-    // 5. NAVIGATOR SOLO SECTION VIEW (HERO ONLY ON HOME, FOOTER ALWAYS IDENTICAL)
+    // 6. SOLO SECTION VIEW (HERO ONLY ON HOME)
     const navItems = document.querySelectorAll('.nav-item');
     const allPanels = Array.from(document.querySelectorAll('.content-panel'));
     const homeHeroBlock = document.getElementById('homeHeroBlock');
@@ -133,34 +169,22 @@ document.addEventListener('DOMContentLoaded', () => {
     function selectNavigatorView(target) {
         const isHome = target === 'all';
 
-        if (mobileQuery.matches) {
-            setSidebarHidden(true);
-        }
+        if (mobileQuery.matches) setSidebarHidden(true);
 
         navItems.forEach((nav) => {
             nav.classList.toggle('active', nav.getAttribute('data-target') === target);
         });
 
-        if (homeHeroBlock) {
-            homeHeroBlock.classList.toggle('hero-hidden', !isHome);
-        }
+        if (homeHeroBlock) homeHeroBlock.classList.toggle('hero-hidden', !isHome);
 
         if (isHome) {
             allPanels.forEach((panel) => panel.classList.remove('solo-hidden'));
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            requestAnimationFrame(syncSidebarTop);
             return;
         }
 
-        const chosen = document.getElementById(target);
-        allPanels.forEach((panel) => {
-            panel.classList.toggle('solo-hidden', panel.id !== target);
-        });
-
-        if (chosen) {
-            chosen.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        requestAnimationFrame(syncSidebarTop);
+        allPanels.forEach((panel) => panel.classList.toggle('solo-hidden', panel.id !== target));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     navItems.forEach((item) => {
@@ -170,16 +194,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 6. PORTAL SEARCH DROPDOWN
+    // 7. PORTAL SEARCH
     const portalSearch = document.getElementById('portalSearch');
     const searchResults = document.getElementById('searchResults');
 
     function escapeHtml(str) {
         return str
-            .replace(/&/g, '&')
-            .replace(/</g, '<')
-            .replace(/>/g, '>')
-            .replace(/"/g, '"');
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
     }
 
     function runSearch(query) {
@@ -190,8 +214,8 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const searchableEls = Array.from(document.querySelectorAll('.searchable-item'));
-        const matches = searchableEls.filter((el) => el.textContent.toLowerCase().includes(q));
+        const matches = Array.from(document.querySelectorAll('.searchable-item'))
+            .filter((el) => el.textContent.toLowerCase().includes(q));
         searchResults.hidden = false;
 
         if (!matches.length) {
@@ -208,15 +232,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 <button type="button" class="search-result-item" data-sec="${secId}">
                     <strong>${escapeHtml(title)}</strong>
                     <span>${escapeHtml(snippet)}...</span>
-                </button>
-            `;
+                </button>`;
         }).join('');
 
         searchResults.querySelectorAll('.search-result-item').forEach((btn) => {
             btn.addEventListener('click', () => {
-                const secId = btn.getAttribute('data-sec');
                 searchResults.hidden = true;
-                selectNavigatorView(secId);
+                selectNavigatorView(btn.getAttribute('data-sec'));
             });
         });
     }
@@ -226,7 +248,6 @@ document.addEventListener('DOMContentLoaded', () => {
         portalSearch.addEventListener('focus', (e) => {
             if (e.target.value.trim()) runSearch(e.target.value);
         });
-
         document.addEventListener('click', (e) => {
             if (!e.target.closest('.search-box') && !e.target.closest('#searchResults')) {
                 searchResults.hidden = true;
@@ -234,15 +255,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 7. POP-UP PHOTO VIEWER WITH PREV / NEXT
+    // 8. PHOTO VIEWER WITH PREV / NEXT
     const galleryImages = Array.from(document.querySelectorAll('.gallery-container .popup-trigger'));
     const photoModal = document.getElementById('photoModal');
     const modalImg = document.getElementById('modalImage');
     const modalCaption = document.getElementById('modalCaption');
-    const closePhotoModalBtn = document.getElementById('closePhotoModal');
-    const prevPhotoBtn = document.querySelector('.modal-prev');
-    const nextPhotoBtn = document.querySelector('.modal-next');
-
     let activePhotoIndex = 0;
 
     function updateModalPhoto(index) {
@@ -251,12 +268,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const img = galleryImages[activePhotoIndex];
         const title = img.getAttribute('alt') || 'Photo';
         const desc = img.getAttribute('data-desc') || '';
+        const count = `(${activePhotoIndex + 1} / ${galleryImages.length})`;
 
         modalImg.src = img.getAttribute('src');
         modalImg.alt = title;
-        modalCaption.textContent = desc
-            ? `${title} — ${desc} (${activePhotoIndex + 1} / ${galleryImages.length})`
-            : `${title} (${activePhotoIndex + 1} / ${galleryImages.length})`;
+        modalCaption.textContent = desc ? `${title} — ${desc} ${count}` : `${title} ${count}`;
     }
 
     function openPhotoModal(index) {
@@ -266,36 +282,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function closePhotoModal() {
+        if (!photoModal) return;
         photoModal.hidden = true;
         document.body.style.overflow = '';
     }
 
-    galleryImages.forEach((img, idx) => {
-        img.addEventListener('click', () => openPhotoModal(idx));
+    galleryImages.forEach((img, idx) => img.addEventListener('click', () => openPhotoModal(idx)));
+
+    document.getElementById('closePhotoModal')?.addEventListener('click', closePhotoModal);
+    document.querySelectorAll('[data-close-photo]').forEach((el) => el.addEventListener('click', closePhotoModal));
+    document.querySelector('.modal-prev')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        updateModalPhoto(activePhotoIndex - 1);
     });
-
-    if (closePhotoModalBtn) closePhotoModalBtn.addEventListener('click', closePhotoModal);
-    document.querySelectorAll('[data-close-photo]').forEach((el) => {
-        el.addEventListener('click', closePhotoModal);
+    document.querySelector('.modal-next')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        updateModalPhoto(activePhotoIndex + 1);
     });
-
-    if (prevPhotoBtn) {
-        prevPhotoBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            updateModalPhoto(activePhotoIndex - 1);
-        });
-    }
-
-    if (nextPhotoBtn) {
-        nextPhotoBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            updateModalPhoto(activePhotoIndex + 1);
-        });
-    }
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             closePhotoModal();
+            if (searchResults) searchResults.hidden = true;
         }
         if (photoModal && !photoModal.hidden) {
             if (e.key === 'ArrowLeft') updateModalPhoto(activePhotoIndex - 1);

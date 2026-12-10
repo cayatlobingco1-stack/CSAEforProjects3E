@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Log In — SVHS-LA Campus Notices</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body class="auth-page-body">
     <div class="auth-bg-layer" aria-hidden="true"></div>
@@ -12,51 +12,43 @@
 
     <main class="auth-card">
         <p class="auth-eyebrow">Campus Notices</p>
-        <h1 class="auth-title">Log In</h1>
+        <h1 class="auth-title">Log in</h1>
         <p class="auth-subtitle">Sign in to open the notices board.</p>
 
         <form id="loginForm" class="page-form">
             <div class="form-field">
-                <label for="loginEmail">Email Address</label>
-                <input type="email" id="loginEmail" name="loginEmail" required placeholder="juan@example.com">
+                <label for="loginEmail">Email address</label>
+                <input type="email" id="loginEmail" name="loginEmail" required autocomplete="email" placeholder="juan@example.com">
             </div>
-
             <div class="form-field">
                 <label for="loginPassword">Password</label>
-                <input type="password" id="loginPassword" name="loginPassword" required placeholder="••••••••">
+                <input type="password" id="loginPassword" name="loginPassword" required autocomplete="current-password" placeholder="••••••••">
             </div>
-
-            <button type="submit" class="btn btn-primary">Log In</button>
+            <button type="submit" class="btn btn-primary">Log in</button>
         </form>
 
         <p id="loginFeedback" class="form-feedback" aria-live="polite"></p>
 
         <div class="auth-footer-links">
             <a href="register.html">Need an account? Register</a>
-            <a href="splash.html">← Back to Splash</a>
+            <a href="splash.html">← Back to start</a>
         </div>
     </main>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('svhsTheme') || 'light';
-            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.documentElement.setAttribute('data-theme', localStorage.getItem('svhsTheme') || 'light');
 
-            const params = new URLSearchParams(window.location.search);
-            const prefillEmail = params.get('email');
-            if (prefillEmail) {
-                document.getElementById('loginEmail').value = prefillEmail;
-            }
+            const prefillEmail = new URLSearchParams(window.location.search).get('email');
+            if (prefillEmail) document.getElementById('loginEmail').value = prefillEmail;
 
-            const loginForm = document.getElementById('loginForm');
             const feedback = document.getElementById('loginFeedback');
 
-            loginForm.addEventListener('submit', (event) => {
+            document.getElementById('loginForm').addEventListener('submit', (event) => {
                 event.preventDefault();
 
                 const email = document.getElementById('loginEmail').value.trim().toLowerCase();
                 const password = document.getElementById('loginPassword').value;
-
                 const users = JSON.parse(localStorage.getItem('svhsUsers') || '[]');
                 const matchedUser = users.find((user) => user.email === email);
 
@@ -65,7 +57,6 @@
                     feedback.textContent = 'No account found with that email. Please register first.';
                     return;
                 }
-
                 if (matchedUser.password !== password) {
                     feedback.className = 'form-feedback error';
                     feedback.textContent = 'Incorrect password. Please try again.';
@@ -77,6 +68,8 @@
                     role: matchedUser.role,
                     email: matchedUser.email
                 }));
+                // One-time flag: tells the dashboard to show the welcome toast.
+                sessionStorage.setItem('svhsJustLoggedIn', '1');
 
                 window.location.href = 'index.html';
             });

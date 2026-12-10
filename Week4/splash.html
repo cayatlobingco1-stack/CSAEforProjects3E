@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Welcome — SVHS-LA Campus Notices</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body class="auth-page-body">
     <div class="auth-bg-layer" aria-hidden="true"></div>
@@ -18,30 +18,29 @@
 
         <div id="splashLoader" class="splash-loader" role="status" aria-label="Loading">
             <div class="spinner"></div>
-            
-            </div>
+        </div>
 
         <div id="splashChoices" class="splash-actions" hidden>
-            <a href="login.html" class="btn btn-primary">Log In</a>
+            <a href="login.html" class="btn btn-primary">Log in</a>
             <a href="register.html" class="btn btn-secondary">Register</a>
         </div>
     </main>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('svhsTheme') || 'light';
-            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.documentElement.setAttribute('data-theme', localStorage.getItem('svhsTheme') || 'light');
 
-            const statusEl = document.getElementById('splashStatus');
-            const loaderEl = document.getElementById('splashLoader');
-            const choicesEl = document.getElementById('splashChoices');
-            const blurOverlay = document.getElementById('authBlurOverlay');
+            // Already signed in? Go straight to the portal.
+            if (sessionStorage.getItem('svhsActiveUser')) {
+                window.location.replace('index.html');
+                return;
+            }
 
             setTimeout(() => {
-                loaderEl.hidden = true;
-                statusEl.textContent = 'Choose how you want to continue:';
-                choicesEl.hidden = false;
-                blurOverlay.classList.add('is-blurred');
+                document.getElementById('splashLoader').hidden = true;
+                document.getElementById('splashStatus').textContent = 'Choose how you want to continue:';
+                document.getElementById('splashChoices').hidden = false;
+                document.getElementById('authBlurOverlay').classList.add('is-blurred');
             }, 2200);
         });
     </script>

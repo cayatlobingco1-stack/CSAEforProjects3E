@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Register — SVHS-LA Campus Notices</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body class="auth-page-body">
     <div class="auth-bg-layer" aria-hidden="true"></div>
@@ -12,15 +12,14 @@
 
     <main class="auth-card">
         <p class="auth-eyebrow">Campus Notices</p>
-        <h1 class="auth-title">Create Account</h1>
+        <h1 class="auth-title">Create account</h1>
         <p class="auth-subtitle">Register once to log in and view campus notices.</p>
 
         <form id="registerForm" class="page-form">
             <div class="form-field">
-                <label for="regName">Full Name</label>
-                <input type="text" id="regName" name="regName" required placeholder="Juan Dela Cruz">
+                <label for="regName">Full name</label>
+                <input type="text" id="regName" name="regName" required autocomplete="name" placeholder="Juan Dela Cruz">
             </div>
-
             <div class="form-field">
                 <label for="regRole">Role</label>
                 <select id="regRole" name="regRole">
@@ -29,17 +28,14 @@
                     <option value="Parent / Guardian">Parent / Guardian</option>
                 </select>
             </div>
-
             <div class="form-field">
-                <label for="regEmail">Email Address</label>
-                <input type="email" id="regEmail" name="regEmail" required placeholder="juan@example.com">
+                <label for="regEmail">Email address</label>
+                <input type="email" id="regEmail" name="regEmail" required autocomplete="email" placeholder="juan@example.com">
             </div>
-
             <div class="form-field">
                 <label for="regPassword">Password</label>
-                <input type="password" id="regPassword" name="regPassword" required minlength="6" placeholder="At least 6 characters">
+                <input type="password" id="regPassword" name="regPassword" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
             </div>
-
             <button type="submit" class="btn btn-primary">Register</button>
         </form>
 
@@ -47,19 +43,17 @@
 
         <div class="auth-footer-links">
             <a href="login.html">Already have an account? Log in</a>
-            <a href="splash.html">← Back to Splash</a>
+            <a href="splash.html">← Back to start</a>
         </div>
     </main>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('svhsTheme') || 'light';
-            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.documentElement.setAttribute('data-theme', localStorage.getItem('svhsTheme') || 'light');
 
-            const registerForm = document.getElementById('registerForm');
             const feedback = document.getElementById('registerFeedback');
 
-            registerForm.addEventListener('submit', (event) => {
+            document.getElementById('registerForm').addEventListener('submit', (event) => {
                 event.preventDefault();
 
                 const name = document.getElementById('regName').value.trim();
@@ -68,9 +62,8 @@
                 const password = document.getElementById('regPassword').value;
 
                 const users = JSON.parse(localStorage.getItem('svhsUsers') || '[]');
-                const alreadyExists = users.some((user) => user.email === email);
 
-                if (alreadyExists) {
+                if (users.some((user) => user.email === email)) {
                     feedback.className = 'form-feedback error';
                     feedback.textContent = 'That email is already registered. Please log in instead.';
                     return;
@@ -80,7 +73,7 @@
                 localStorage.setItem('svhsUsers', JSON.stringify(users));
 
                 feedback.className = 'form-feedback success';
-                feedback.textContent = 'Account registered! Redirecting to login...';
+                feedback.textContent = 'Account created! Taking you to log in...';
 
                 setTimeout(() => {
                     window.location.href = `login.html?email=${encodeURIComponent(email)}`;
